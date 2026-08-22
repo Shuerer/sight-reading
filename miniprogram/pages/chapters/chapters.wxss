@@ -1,0 +1,37 @@
+.chapters-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.chapter-card {
+  margin: 0;
+  padding: 28rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid rgba(83, 57, 43, 0.16);
+  background: #fff1d8;
+  color: #3b2a22;
+  text-align: left;
+  box-shadow: 0 12rpx 28rpx rgba(63, 39, 25, 0.08);
+}
+
+.chapter-card::after {
+  border: 0;
+}
+
+.chapter-stars {
+  color: #a17421;
+  font-size: 24rpx;
+}
+
+.chapter-title {
+  margin-top: 12rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.chapter-meta {
+  margin-top: 14rpx;
+  color: #7a6255;
+  font-size: 24rpx;
+}

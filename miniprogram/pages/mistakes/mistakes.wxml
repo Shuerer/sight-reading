@@ -1,0 +1,5 @@
+<view class="page mistakes-page">
+  <block wx:if="{{mistakes.length}}">
+    <button class="primary-button" bindtap="startMistakePractice">开始错题练习</button>
+  </block>
+</view>

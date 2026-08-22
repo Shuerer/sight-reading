@@ -1,0 +1,20 @@
+<view class="page setup-page" wx:if="{{chapter}}">
+  <view class="setup-panel">
+    <view class="setup-title">{{chapter.title}}</view>
+    <view class="setup-subtitle">随机抽题，本轮内不重复。</view>
+
+    <view class="count-row">
+      <button
+        wx:for="{{countOptions}}"
+        wx:key="*this"
+        class="count-button {{selectedCount === item ? 'count-button--active' : ''}}"
+        data-count="{{item}}"
+        bindtap="chooseCount"
+      >
+        {{item}}题
+      </button>
+    </view>
+
+    <button class="start-button" bindtap="startPractice">开始练习</button>
+  </view>
+</view>

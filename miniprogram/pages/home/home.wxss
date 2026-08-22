@@ -1,0 +1,66 @@
+.home-page {
+  min-height: 100vh;
+  padding: 0;
+  background: #c99458;
+}
+
+.home-canvas {
+  position: relative;
+  width: 100vw;
+  height: 178vw;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.home-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hotspot {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 30rpx;
+  background: transparent;
+  line-height: 1;
+}
+
+.home-hotspot::after {
+  border: 0;
+}
+
+.home-hotspot--active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.home-hotspot--practice {
+  left: 5.2%;
+  top: 19.1%;
+  width: 43%;
+  height: 32.9%;
+}
+
+.home-hotspot--mistakes {
+  right: 5.2%;
+  top: 19.1%;
+  width: 43%;
+  height: 32.9%;
+}
+
+.home-hotspot--manual {
+  left: 5.2%;
+  top: 54%;
+  width: 43%;
+  height: 32.9%;
+}
+
+.home-hotspot--nayin {
+  right: 5.2%;
+  top: 54%;
+  width: 43%;
+  height: 32.9%;
+}

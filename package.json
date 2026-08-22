@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "review:questions": "node tools/build-question-bank-review.js",
+    "test": "node --test"
+  }
+}

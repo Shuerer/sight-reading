@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/chapters/chapters",
+    "pages/practice-setup/practice-setup",
+    "pages/practice/practice",
+    "pages/summary/summary",
+    "pages/mistakes/mistakes",
+    "pages/mistake-summary/mistake-summary"
+  ],
+  "window": {
+    "navigationBarTitleText": "无脑识谱",
+    "navigationBarBackgroundColor": "#F8E2C2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8E2C2"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

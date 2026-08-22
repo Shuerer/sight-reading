@@ -1,0 +1,22 @@
+<view class="page home-page">
+  <view class="home-canvas">
+    <image class="home-image" src="/assets/home/figma-home.png" mode="aspectFill" />
+
+    <button
+      class="home-hotspot home-hotspot--practice"
+      aria-label="快速识谱"
+      hover-class="home-hotspot--active"
+      bindtap="goToChapters"
+    ></button>
+
+    <button
+      class="home-hotspot home-hotspot--mistakes"
+      aria-label="错题本"
+      hover-class="home-hotspot--active"
+      bindtap="goToMistakes"
+    ></button>
+
+    <view class="home-hotspot home-hotspot--manual" aria-label="乐理手札"></view>
+    <view class="home-hotspot home-hotspot--nayin" aria-label="纳音开发中，敬请期待"></view>
+  </view>
+</view>

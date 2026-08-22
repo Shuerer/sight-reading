@@ -1,0 +1,14 @@
+.mistakes-page {
+  min-height: 100vh;
+}
+
+.primary-button {
+  margin: 0;
+  border-radius: 8rpx;
+  background: #3b2a22;
+  color: #f7d985;
+}
+
+.primary-button::after {
+  border: 0;
+}

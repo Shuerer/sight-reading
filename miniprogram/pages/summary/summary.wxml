@@ -1,0 +1,17 @@
+<view class="page summary-page">
+  <view class="character-stage">
+    <view class="character-placeholder">角色</view>
+    <view class="dialogue">{{line}}</view>
+  </view>
+
+  <view class="result-grid">
+    <view class="result-item">准确率 {{accuracy}}%</view>
+    <view class="result-item">本轮星级 {{stars}}星</view>
+    <view class="result-item">错题 {{wrong}}题</view>
+    <view class="result-item">用时 {{time}}秒</view>
+  </view>
+
+  <button class="primary-button" bindtap="goBack">再练一次</button>
+  <button class="secondary-button">看错题</button>
+  <button class="secondary-button" bindtap="goHome">回到章节</button>
+</view>

@@ -1,0 +1,123 @@
+.practice-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.practice-top {
+  flex: 0 0 auto;
+}
+
+.chapter-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.potion-track {
+  position: relative;
+  height: 28rpx;
+  margin-top: 18rpx;
+  border-radius: 999rpx;
+  background: rgba(59, 42, 34, 0.18);
+  overflow: visible;
+}
+
+.potion-fill {
+  width: 12%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b98227, #f7d985, #ffe9a6);
+  box-shadow: 0 0 20rpx rgba(247, 217, 133, 0.75);
+}
+
+.clef-marker {
+  position: absolute;
+  left: 9%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #16110e;
+  color: #f7d985;
+  line-height: 52rpx;
+  text-align: center;
+  box-shadow: 0 0 22rpx rgba(247, 217, 133, 0.8);
+}
+
+.question-area {
+  flex: 1;
+  min-height: 420rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24rpx;
+}
+
+.staff-placeholder {
+  min-height: 300rpx;
+  border: 2rpx solid rgba(83, 57, 43, 0.16);
+  border-radius: 8rpx;
+  background: #f3f7f6;
+  color: #47636f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.role-bubble {
+  align-self: flex-end;
+  max-width: 52%;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 241, 216, 0.9);
+  color: #7a6255;
+  font-size: 24rpx;
+}
+
+.option-area,
+.answer-notes {
+  min-height: 360rpx;
+  display: grid;
+  gap: 18rpx;
+}
+
+.option-area {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.answer-button,
+.debug-finish {
+  margin: 0;
+  border-radius: 8rpx;
+  background: #fff1d8;
+  color: #3b2a22;
+}
+
+.answer-button::after,
+.debug-finish::after {
+  border: 0;
+}
+
+.answer-button {
+  min-height: 148rpx;
+}
+
+.answer-notes {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.answer-note {
+  display: block;
+}
+
+.debug-finish {
+  background: #3b2a22;
+  color: #f7d985;
+}

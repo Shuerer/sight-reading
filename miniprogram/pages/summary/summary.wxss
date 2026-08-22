@@ -1,0 +1,64 @@
+.summary-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.character-stage {
+  min-height: 420rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24rpx;
+}
+
+.character-placeholder {
+  height: 280rpx;
+  border-radius: 8rpx;
+  background: #fff1d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7a6255;
+  font-size: 40rpx;
+}
+
+.dialogue {
+  padding: 24rpx;
+  border-radius: 8rpx;
+  background: #3b2a22;
+  color: #f7d985;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.result-item {
+  padding: 22rpx;
+  border-radius: 8rpx;
+  background: #fff1d8;
+}
+
+.primary-button,
+.secondary-button {
+  margin: 0;
+  border-radius: 8rpx;
+}
+
+.primary-button::after,
+.secondary-button::after {
+  border: 0;
+}
+
+.primary-button {
+  background: #b66a4c;
+  color: #fff7e8;
+}
+
+.secondary-button {
+  background: #fff1d8;
+  color: #3b2a22;
+}
