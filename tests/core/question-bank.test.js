@@ -15,8 +15,8 @@ function getOptionDisplayKey(option) {
   return option.notes.map((note) => note.solfege).join('|');
 }
 
-test('contains the frozen 172-question MVP bank', () => {
-  assert.equal(allQuestions.length, 172);
+test('contains the frozen 228-question MVP bank', () => {
+  assert.equal(allQuestions.length, 228);
 
   for (const chapter of getChapters()) {
     assert.equal(
@@ -64,7 +64,7 @@ test('single-note questions expose seven solfege options', () => {
 test('double-note questions use allowed intervals and unique option text', () => {
   const doubleQuestions = allQuestions.filter((question) => question.notes.length === 2);
 
-  assert.equal(doubleQuestions.length, 118);
+  assert.equal(doubleQuestions.length, 160);
 
   for (const question of doubleQuestions) {
     const [lowNote, highNote] = question.notes;
@@ -77,19 +77,22 @@ test('double-note questions use allowed intervals and unique option text', () =>
   }
 });
 
-test('treble range includes si2 and the si octave question', () => {
+test('treble range includes both ledger-line bounds', () => {
   const trebleQuestions = getQuestionsByChapterId('treble-single');
   const trebleDoubleQuestions = getQuestionsByChapterId('treble-double');
 
-  assert.ok(trebleQuestions.some((question) => question.notes[0].pitch === 'si2'));
+  assert.equal(trebleQuestions[0].notes[0].staffStep, -4);
+  assert.equal(trebleQuestions[0].notes[0].pitch, 'la');
+  assert.equal(trebleQuestions[trebleQuestions.length - 1].notes[0].staffStep, 12);
+  assert.equal(trebleQuestions[trebleQuestions.length - 1].notes[0].pitch, 'do2');
   assert.ok(
     trebleDoubleQuestions.some((question) => {
       const [lowNote, highNote] = question.notes;
 
       return (
-        lowNote.pitch === 'si1'
-        && highNote.pitch === 'si2'
-        && getAnswerKey(question.notes) === 'si|si'
+        lowNote.pitch === 'si2'
+        && highNote.pitch === 'do2'
+        && getAnswerKey(question.notes) === 'si|do'
       );
     })
   );
@@ -98,6 +101,8 @@ test('treble range includes si2 and the si octave question', () => {
 test('bass single notes start on the correct staff step', () => {
   const bassQuestions = getQuestionsByChapterId('bass-single');
 
-  assert.equal(bassQuestions[0].notes[0].staffStep, -2);
-  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].staffStep, 10);
+  assert.equal(bassQuestions[0].notes[0].staffStep, -4);
+  assert.equal(bassQuestions[0].notes[0].pitch, 'do');
+  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].staffStep, 12);
+  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].pitch, 'mi2');
 });

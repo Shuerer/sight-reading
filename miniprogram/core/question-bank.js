@@ -5,18 +5,18 @@ const DOUBLE_INTERVAL_STEPS = [1, 2, 3, 4, 5, 7];
 
 const trebleNotes = createScaleNotes({
   clef: 'treble',
-  octaveMarks: ['1', '2'],
-  startScaleIndex: 0,
-  startStaffStep: -2,
-  solfegeCount: 14
+  octaveMarks: ['', '1', '2'],
+  startScaleIndex: -2,
+  startStaffStep: -4,
+  solfegeCount: 17
 });
 
 const bassNotes = createScaleNotes({
   clef: 'bass',
-  octaveMarks: ['', '1'],
-  startScaleIndex: -5,
-  startStaffStep: -2,
-  solfegeCount: 13
+  octaveMarks: ['', '1', '2'],
+  startScaleIndex: -7,
+  startStaffStep: -4,
+  solfegeCount: 17
 });
 
 const chapterById = Object.fromEntries(
