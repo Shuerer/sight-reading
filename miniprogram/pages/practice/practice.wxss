@@ -66,15 +66,6 @@
   font-size: 32rpx;
 }
 
-.role-bubble {
-  align-self: flex-end;
-  max-width: 52%;
-  padding: 16rpx 20rpx;
-  border-radius: 8rpx;
-  background: rgba(255, 241, 216, 0.9);
-  color: #7a6255;
-  font-size: 24rpx;
-}
 
 .option-area,
 .answer-notes {

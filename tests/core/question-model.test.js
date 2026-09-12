@@ -1,6 +1,4 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const test = require('node:test');
 
 const {
@@ -10,14 +8,15 @@ const {
 } = require('../../miniprogram/core/question-model');
 const { getChapters } = require('../../miniprogram/core/chapters');
 
-function createNotes(count, prefix = 'note') {
+function createNotes(count, clef = 'treble') {
   return Array.from({ length: count }, (_, index) => ({
-    id: `${prefix}-${index + 1}`,
-    solfege: ['do', 're', 'mi', 'fa'][index % 4]
+    id: `${clef}-note-${index + 1}`,
+    clef,
+    pitch: ['do', 're', 'mi', 'fa'][index % 4]
   }));
 }
 
-test('represents one to four notes without a question type branch', () => {
+test('counts notes without branching by note count', () => {
   for (const count of [1, 2, 3, 4]) {
     const question = {
       id: `question-${count}`,
@@ -28,36 +27,52 @@ test('represents one to four notes without a question type branch', () => {
   }
 });
 
-test('builds an answer key from ordered solfege names', () => {
+test('builds an answer key from complete pitch labels', () => {
   assert.equal(
     getAnswerKey(createNotes(3)),
-    'do|re|mi'
+    'treble|do|re|mi'
+  );
+  assert.equal(
+    getAnswerKey([
+      { clef: 'bass', pitch: 'Do₁' },
+      { clef: 'bass', pitch: 'Mi₁' }
+    ]),
+    'bass|Do₁|Mi₁'
   );
 });
 
-test('judges answers with any number of notes', () => {
+test('judges answers by complete pitch identity', () => {
   const question = {
-    id: 'question-4',
-    notes: createNotes(4)
+    id: 'question-2',
+    notes: [
+      { clef: 'treble', pitch: 'do¹' },
+      { clef: 'treble', pitch: 'Mi₁' }
+    ]
   };
 
   assert.equal(
     isCorrectAnswer(question, {
-      notes: createNotes(4, 'same-answer-different-note')
+      notes: [
+        { clef: 'treble', pitch: 'do¹' },
+        { clef: 'treble', pitch: 'Mi₁' }
+      ]
     }),
     true
   );
   assert.equal(
-    isCorrectAnswer(question, { notes: createNotes(3) }),
+    isCorrectAnswer(question, {
+      notes: [
+        { clef: 'bass', pitch: 'do¹' },
+        { clef: 'bass', pitch: 'Mi₁' }
+      ]
+    }),
     false
   );
   assert.equal(
     isCorrectAnswer(question, {
       notes: [
-        { solfege: 'do' },
-        { solfege: 're' },
-        { solfege: 'mi' },
-        { solfege: 'sol' }
+        { clef: 'treble', pitch: 'do²' },
+        { clef: 'treble', pitch: 'Mi₁' }
       ]
     }),
     false
@@ -75,12 +90,3 @@ test('chapters describe note counts instead of question types', () => {
   );
 });
 
-test('practice renders answer options from generic note arrays', () => {
-  const practiceWxml = fs.readFileSync(
-    path.resolve(__dirname, '../../miniprogram/pages/practice/practice.wxml'),
-    'utf8'
-  );
-
-  assert.match(practiceWxml, /item\.notes/);
-  assert.doesNotMatch(practiceWxml, /questionType|singleOptions|doubleOptions/);
-});

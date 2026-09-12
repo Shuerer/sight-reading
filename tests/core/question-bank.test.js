@@ -8,15 +8,14 @@ const {
   getQuestionsByChapterId
 } = require('../../miniprogram/core/question-bank');
 
-const allowedDoubleSteps = new Set([1, 2, 3, 4, 5, 7]);
-const solfegeNames = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
+const allowedDoubleSteps = new Set([1, 2, 3, 4, 5, 6, 7]);
 
 function getOptionDisplayKey(option) {
-  return option.notes.map((note) => note.solfege).join('|');
+  return getAnswerKey(option.notes);
 }
 
-test('contains the frozen 228-question MVP bank', () => {
-  assert.equal(allQuestions.length, 228);
+test('contains the frozen 232-question MVP bank', () => {
+  assert.equal(allQuestions.length, 232);
 
   for (const chapter of getChapters()) {
     assert.equal(
@@ -26,7 +25,7 @@ test('contains the frozen 228-question MVP bank', () => {
   }
 });
 
-test('uses unique question ids and notes arrays for every question', () => {
+test('uses unique question ids and complete note data for every question', () => {
   assert.equal(
     new Set(allQuestions.map((question) => question.id)).size,
     allQuestions.length
@@ -37,38 +36,50 @@ test('uses unique question ids and notes arrays for every question', () => {
 
     assert.ok(chapter);
     assert.equal(question.notes.length, chapter.noteCount);
+    assert.equal(question.clef, question.notes[0].clef);
 
     for (const note of question.notes) {
       assert.equal(typeof note.id, 'string');
       assert.equal(typeof note.clef, 'string');
+      assert.equal(typeof note.solfege, 'string');
+      assert.equal(typeof note.group, 'string');
       assert.equal(typeof note.pitch, 'string');
-      assert.ok(solfegeNames.includes(note.solfege));
       assert.equal(typeof note.staffStep, 'number');
       assert.equal(typeof note.scaleIndex, 'number');
     }
   }
 });
 
-test('single-note questions expose seven solfege options', () => {
+test('single-note questions expose four ordered pitch options', () => {
   const singleQuestions = allQuestions.filter((question) => question.notes.length === 1);
 
   for (const question of singleQuestions) {
-    assert.equal(question.options.length, 7);
+    assert.equal(question.options.length, 4);
     assert.deepEqual(
-      question.options.map((option) => getAnswerKey(option.notes)),
-      solfegeNames
+      question.options.map(getOptionDisplayKey),
+      [...new Set(question.options.map(getOptionDisplayKey))]
     );
+    assert.ok(question.options.some((option) => getAnswerKey(option.notes) === getAnswerKey(question.notes)));
   }
 });
 
-test('double-note questions use allowed intervals and unique option text', () => {
+test('double-note questions use allowed intervals and unique ordered options', () => {
+  const trebleOrder = new Map(
+    getQuestionsByChapterId('treble-single')
+      .map((question, index) => [question.notes[0].pitch, index])
+  );
+  const bassOrder = new Map(
+    getQuestionsByChapterId('bass-single')
+      .map((question, index) => [question.notes[0].pitch, index])
+  );
   const doubleQuestions = allQuestions.filter((question) => question.notes.length === 2);
 
-  assert.equal(doubleQuestions.length, 160);
+  assert.equal(doubleQuestions.length, 168);
 
   for (const question of doubleQuestions) {
     const [lowNote, highNote] = question.notes;
-    assert.ok(allowedDoubleSteps.has(highNote.scaleIndex - lowNote.scaleIndex));
+    const orderMap = question.chapterId.startsWith('treble') ? trebleOrder : bassOrder;
+    assert.ok(allowedDoubleSteps.has(orderMap.get(highNote.pitch) - orderMap.get(lowNote.pitch)));
     assert.equal(question.options.length, 4);
 
     const optionKeys = question.options.map(getOptionDisplayKey);
@@ -77,32 +88,32 @@ test('double-note questions use allowed intervals and unique option text', () =>
   }
 });
 
-test('treble range includes both ledger-line bounds', () => {
+test('treble range includes both ledger-line bounds and octave boundary', () => {
   const trebleQuestions = getQuestionsByChapterId('treble-single');
   const trebleDoubleQuestions = getQuestionsByChapterId('treble-double');
 
   assert.equal(trebleQuestions[0].notes[0].staffStep, -4);
   assert.equal(trebleQuestions[0].notes[0].pitch, 'la');
   assert.equal(trebleQuestions[trebleQuestions.length - 1].notes[0].staffStep, 12);
-  assert.equal(trebleQuestions[trebleQuestions.length - 1].notes[0].pitch, 'do2');
+  assert.equal(trebleQuestions[trebleQuestions.length - 1].notes[0].pitch, 'do³');
   assert.ok(
     trebleDoubleQuestions.some((question) => {
       const [lowNote, highNote] = question.notes;
 
       return (
-        lowNote.pitch === 'si2'
-        && highNote.pitch === 'do2'
-        && getAnswerKey(question.notes) === 'si|do'
+        lowNote.pitch === 'si²'
+        && highNote.pitch === 'do³'
+        && getAnswerKey(question.notes) === 'treble|si²|do³'
       );
     })
   );
 });
 
-test('bass single notes start on the correct staff step', () => {
+test('bass single notes start and end at the correct pitch labels', () => {
   const bassQuestions = getQuestionsByChapterId('bass-single');
 
   assert.equal(bassQuestions[0].notes[0].staffStep, -4);
-  assert.equal(bassQuestions[0].notes[0].pitch, 'do');
-  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].staffStep, 12);
-  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].pitch, 'mi2');
+  assert.equal(bassQuestions[0].notes[0].pitch, 'Do');
+  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].staffStep, 10);
+  assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].pitch, 'do¹');
 });

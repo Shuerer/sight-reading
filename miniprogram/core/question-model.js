@@ -3,7 +3,11 @@ function getNoteCount(question) {
 }
 
 function getAnswerKey(notes) {
-  return notes.map((note) => note.solfege).join('|');
+  if (!notes.length) {
+    throw new Error('question notes are required');
+  }
+
+  return [notes[0].clef, ...notes.map((note) => note.pitch)].join('|');
 }
 
 function isCorrectAnswer(question, option) {

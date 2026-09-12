@@ -11,28 +11,28 @@ const chapters = [
     title: '低音谱号单音',
     noteCount: 1,
     clef: 'bass',
-    uniqueQuestionCount: 17
+    uniqueQuestionCount: 15
   },
   {
     id: 'mixed-single',
     title: '高低音混合单音',
     noteCount: 1,
     clef: 'mixed',
-    uniqueQuestionCount: 34
+    uniqueQuestionCount: 32
   },
   {
     id: 'treble-double',
     title: '高音谱号双音',
     noteCount: 2,
     clef: 'treble',
-    uniqueQuestionCount: 80
+    uniqueQuestionCount: 91
   },
   {
     id: 'bass-double',
     title: '低音谱号双音',
     noteCount: 2,
     clef: 'bass',
-    uniqueQuestionCount: 80
+    uniqueQuestionCount: 77
   }
 ];
 

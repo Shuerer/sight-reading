@@ -374,6 +374,7 @@ function createStaffSvg(question) {
   const bottomLineY = 112;
   const noteGap = lineGap / 2;
   const noteX = 170;
+  const clefBaselineY = question.notes[0].clef === 'bass' ? 31 : 63;
   const noteEls = question.notes.map((note, index) => {
     const x = noteX;
     const y = bottomLineY - (note.staffStep * noteGap);
@@ -389,7 +390,7 @@ function createStaffSvg(question) {
 
       return `<line x1="34" y1="${y}" x2="326" y2="${y}" stroke="#8f6a45" stroke-width="1.4"></line>`;
     }).join('')}
-    <text x="54" y="76" text-anchor="middle" font-size="42" fill="#7a3d1d">${question.notes[0].clef === 'bass' ? '𝄢' : '𝄞'}</text>
+    <text x="54" y="${clefBaselineY}" text-anchor="middle" font-size="42" fill="#7a3d1d">${question.notes[0].clef === 'bass' ? '𝄢' : '𝄞'}</text>
     ${noteEls}
   </svg>`;
 }

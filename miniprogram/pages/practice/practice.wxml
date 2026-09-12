@@ -9,7 +9,6 @@
 
   <view class="question-area">
     <view class="staff-placeholder">五线谱题目区</view>
-    <view class="role-bubble">角色反馈区</view>
   </view>
 
   <view class="option-area">
