@@ -4,7 +4,6 @@ Page({
     clearedCount: 0,
     remainingCount: 0,
     time: 0,
-    line: '很好，收得很干净。'
   },
 
   onLoad(query) {

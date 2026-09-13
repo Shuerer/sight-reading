@@ -28,13 +28,13 @@ const BASS_SINGLE_NOTES = buildNotePool('bass', [
   { solfege: 'sol', group: 'great', pitch: 'Sol' },
   { solfege: 'la', group: 'great', pitch: 'La' },
   { solfege: 'si', group: 'great', pitch: 'Si' },
-  { solfege: 'do', group: 'great-1', pitch: 'Do₁' },
-  { solfege: 're', group: 'great-1', pitch: 'Re₁' },
-  { solfege: 'mi', group: 'great-1', pitch: 'Mi₁' },
-  { solfege: 'fa', group: 'great-1', pitch: 'Fa₁' },
-  { solfege: 'sol', group: 'great-1', pitch: 'Sol₁' },
-  { solfege: 'la', group: 'great-1', pitch: 'La₁' },
-  { solfege: 'si', group: 'great-1', pitch: 'Si₁' },
+  { solfege: 'do', group: 'small', pitch: 'do' },
+  { solfege: 're', group: 'small', pitch: 're' },
+  { solfege: 'mi', group: 'small', pitch: 'mi' },
+  { solfege: 'fa', group: 'small', pitch: 'fa' },
+  { solfege: 'sol', group: 'small', pitch: 'sol' },
+  { solfege: 'la', group: 'small', pitch: 'la' },
+  { solfege: 'si', group: 'small', pitch: 'si' },
   { solfege: 'do', group: 'small-1', pitch: 'do¹' }
 ], -4);
 

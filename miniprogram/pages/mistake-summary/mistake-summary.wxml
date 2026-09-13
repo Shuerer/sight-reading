@@ -1,7 +1,4 @@
 <view class="page mistake-summary-page">
-  <view class="character-placeholder">角色</view>
-  <view class="dialogue">{{line}}</view>
-
   <view class="result-grid">
     <view class="result-item">答对 {{rightCount}}题</view>
     <view class="result-item">清除 {{clearedCount}}题</view>

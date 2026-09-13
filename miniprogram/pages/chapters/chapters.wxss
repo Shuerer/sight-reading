@@ -19,10 +19,6 @@
   border: 0;
 }
 
-.chapter-stars {
-  color: #a17421;
-  font-size: 24rpx;
-}
 
 .chapter-title {
   margin-top: 12rpx;

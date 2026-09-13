@@ -116,4 +116,8 @@ test('bass single notes start and end at the correct pitch labels', () => {
   assert.equal(bassQuestions[0].notes[0].pitch, 'Do');
   assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].staffStep, 10);
   assert.equal(bassQuestions[bassQuestions.length - 1].notes[0].pitch, 'do¹');
+  assert.deepEqual(
+    bassQuestions.map((question) => question.notes[0].pitch),
+    ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si', 'do', 're', 'mi', 'fa', 'sol', 'la', 'si', 'do¹']
+  );
 });

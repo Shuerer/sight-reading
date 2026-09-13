@@ -11,7 +11,6 @@ Page({
     const chapters = getChapters().map((chapter) => ({
       ...chapter,
       countOptions: getQuestionCountOptions(chapter.uniqueQuestionCount).join(' / '),
-      bestStars: 0
     }));
 
     this.setData({ chapters });

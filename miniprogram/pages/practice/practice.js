@@ -22,7 +22,7 @@ Page({
 
   finishRound() {
     wx.navigateTo({
-      url: `${routes.summary}?stars=1&accuracy=0&wrong=0&time=0`
+      url: `${routes.summary}?accuracy=0&wrong=0&time=0`
     });
   }
 });

@@ -1,7 +1,6 @@
 <view class="page chapters-page">
   <block wx:for="{{chapters}}" wx:key="id">
     <button class="chapter-card" data-chapter-id="{{item.id}}" bindtap="chooseChapter">
-      <view class="chapter-stars">本章最高星级：{{item.bestStars}}星</view>
       <view class="chapter-title">{{item.title}}</view>
       <view class="chapter-meta">可选题量：{{item.countOptions}}</view>
     </button>

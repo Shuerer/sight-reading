@@ -4,23 +4,6 @@
   gap: 28rpx;
 }
 
-.character-placeholder {
-  height: 280rpx;
-  border-radius: 8rpx;
-  background: #fff1d8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #7a6255;
-  font-size: 40rpx;
-}
-
-.dialogue {
-  padding: 24rpx;
-  border-radius: 8rpx;
-  background: #3b2a22;
-  color: #f7d985;
-}
 
 .result-grid {
   display: grid;

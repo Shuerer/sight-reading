@@ -2,16 +2,10 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const {
-  calculateStarLevel,
   getQuestionCountOptions,
   sortMistakesByRecentError
 } = require('../../miniprogram/core/rules');
 
-test('calculates chapter star level from completed round accuracy', () => {
-  assert.equal(calculateStarLevel(1, 10), 1);
-  assert.equal(calculateStarLevel(6, 10), 2);
-  assert.equal(calculateStarLevel(9, 10), 3);
-});
 
 test('shows only question counts supported by unique question count', () => {
   assert.deepEqual(getQuestionCountOptions(13), [5, 10]);
