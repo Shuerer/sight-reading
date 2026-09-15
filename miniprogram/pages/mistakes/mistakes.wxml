@@ -1,5 +1,22 @@
 <view class="page mistakes-page">
   <block wx:if="{{mistakes.length}}">
+    <view class="notebook-panel">
+    <view class="result-decoration" aria-hidden="true">✦</view>
+    <view class="notebook-title">错题本</view>
+    <view class="notebook-count">还有 <text>{{mistakes.length}}</text> 道错题待温习</view>
+    <view class="notebook-rule"></view>
+    <view class="notebook-label">本轮练习题量</view>
+    <view class="count-row">
+      <button
+        wx:for="{{countOptions}}"
+        wx:key="*this"
+        class="count-button {{selectedCount === item ? 'count-button--active' : ''}}"
+        data-count="{{item}}"
+        bindtap="chooseCount"
+      >{{item}}题</button>
+    </view>
     <button class="primary-button" bindtap="startMistakePractice">开始错题练习</button>
+    <view class="notebook-hint">从最近错题开始 · 答对即移出</view>
+    </view>
   </block>
 </view>

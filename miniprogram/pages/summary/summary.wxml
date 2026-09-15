@@ -1,10 +1,13 @@
+<view class="page summary-page">
+  <view class="result-decoration" aria-hidden="true">✦</view>
+  <view class="result-heading">本轮练习完成</view>
   <view class="result-grid">
-    <view class="result-item">准确率 {{accuracy}}%</view>
-    <view class="result-item">错题 {{wrong}}题</view>
-    <view class="result-item">用时 {{time}}秒</view>
+    <view class="result-item result-item--hero"><view class="result-label">准确率</view><view class="result-value">{{accuracy}}<text class="result-unit">%</text></view></view>
+    <view class="result-item"><view class="result-label">错题</view><view class="result-value">{{wrong}}<text class="result-unit">题</text></view></view>
+    <view class="result-item"><view class="result-label">用时</view><view class="result-value">{{time}}<text class="result-unit">秒</text></view></view>
   </view>
 
-  <button class="primary-button" bindtap="goBack">再练一次</button>
-  <button class="secondary-button">看错题</button>
-  <button class="secondary-button" bindtap="goHome">回到章节</button>
+  <button class="primary-button" bindtap="retryPractice">再练一次</button>
+  <button class="secondary-button" bindtap="goToMistakes">看错题</button>
+  <button class="secondary-button" bindtap="goToChapters">回到章节</button>
 </view>

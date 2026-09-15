@@ -1,11 +1,13 @@
 <view class="page mistake-summary-page">
+  <view class="result-decoration" aria-hidden="true">✦</view>
+  <view class="result-heading">本轮温习完成</view>
   <view class="result-grid">
-    <view class="result-item">答对 {{rightCount}}题</view>
-    <view class="result-item">清除 {{clearedCount}}题</view>
-    <view class="result-item">剩余 {{remainingCount}}题</view>
-    <view class="result-item">用时 {{time}}秒</view>
+    <view class="result-item"><view class="result-label">答对</view><view class="result-value">{{rightCount}}<text class="result-unit">题</text></view></view>
+    <view class="result-item"><view class="result-label">清除</view><view class="result-value">{{clearedCount}}<text class="result-unit">题</text></view></view>
+    <view class="result-item"><view class="result-label">剩余</view><view class="result-value">{{remainingCount}}<text class="result-unit">题</text></view></view>
+    <view class="result-item"><view class="result-label">用时</view><view class="result-value">{{time}}<text class="result-unit">秒</text></view></view>
   </view>
 
-  <button class="primary-button">继续练错题</button>
+  <button class="primary-button" bindtap="continuePractice">继续练错题</button>
   <button class="secondary-button" bindtap="goHome">回到首页</button>
 </view>

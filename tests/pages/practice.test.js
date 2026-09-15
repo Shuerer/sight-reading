@@ -2,6 +2,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { getChapters } = require('../../miniprogram/core/chapters');
+const { getQuestionsByChapterId } = require('../../miniprogram/core/question-bank');
+const { isCorrectAnswer } = require('../../miniprogram/core/question-model');
 
 const practiceWxmlPath = path.resolve(
   __dirname,
@@ -15,7 +18,9 @@ const practiceJsPath = path.resolve(
 function loadPracticePage({ now = 1000, randomValues = [] } = {}) {
   let page;
   let navigationUrl;
+  let navigationCount = 0;
   let randomIndex = 0;
+  const storage = new Map();
   const originalPage = global.Page;
   const originalWx = global.wx;
   const originalNow = Date.now;
@@ -25,8 +30,14 @@ function loadPracticePage({ now = 1000, randomValues = [] } = {}) {
     page = definition;
   };
   global.wx = {
-    navigateTo({ url }) {
+    getStorageSync: (key) => storage.has(key) ? structuredClone(storage.get(key)) : '',
+    setStorageSync: (key, value) => storage.set(key, structuredClone(value)),
+    arrayBufferToBase64(buffer) {
+      return Buffer.from(buffer).toString('base64');
+    },
+    redirectTo({ url }) {
       navigationUrl = url;
+      navigationCount += 1;
     }
   };
   Date.now = () => now;
@@ -37,6 +48,10 @@ function loadPracticePage({ now = 1000, randomValues = [] } = {}) {
   return {
     page,
     getNavigationUrl: () => navigationUrl,
+    getNavigationCount: () => navigationCount,
+    advanceTime(milliseconds) {
+      now += milliseconds;
+    },
     restore() {
       global.Page = originalPage;
       global.wx = originalWx;
@@ -60,49 +75,162 @@ test('practice renders answer options from generic note arrays', () => {
   const practiceWxml = fs.readFileSync(practiceWxmlPath, 'utf8');
 
   assert.match(practiceWxml, /item\.notes/);
+  assert.match(practiceWxml, /wx:for="{{answerOptions}}"/);
+  assert.match(practiceWxml, /data-option-index="{{index}}"/);
+  assert.match(practiceWxml, /bindtap="chooseAnswer"/);
+  assert.match(practiceWxml, /{{note\.solfege}}/);
   assert.doesNotMatch(practiceWxml, /questionType|singleOptions|doubleOptions/);
+  assert.doesNotMatch(practiceWxml, /五线谱题目区|staff-placeholder/);
+  assert.match(practiceWxml, /<image[^>]*src="{{staffImage}}"/);
 });
 
 test('loads the requested number of unique questions and current options', () => {
   const runtime = loadPracticePage({ randomValues: [0.1, 0.8, 0.3, 0.6] });
 
   try {
-    const context = createPageContext(runtime.page);
-    runtime.page.onLoad.call(context, { chapterId: 'treble-single', count: '5' });
+    for (const chapter of getChapters()) {
+      const bank = getQuestionsByChapterId(chapter.id);
+      const originalBank = JSON.parse(JSON.stringify(bank));
 
-    assert.equal(context.data.questions.length, 5);
-    assert.equal(new Set(context.data.questions.map((question) => question.id)).size, 5);
-    assert.deepEqual(context.data.answerOptions, context.data.currentQuestion.options);
+      for (const count of [5, bank.length]) {
+        const context = createPageContext(runtime.page);
+        runtime.page.onLoad.call(context, { chapterId: chapter.id, count: String(count) });
+
+        assert.equal(context.data.chapter.id, chapter.id);
+        assert.equal(context.data.questionCount, count);
+        assert.equal(context.data.questions.length, count);
+        assert.equal(new Set(context.data.questions.map((question) => question.id)).size, count);
+        for (const question of context.data.questions) {
+          assert.deepEqual(question, originalBank.find((entry) => entry.id === question.id));
+        }
+        assert.deepEqual(context.data.currentQuestion, context.data.questions[0]);
+        assert.deepEqual([...context.data.answerOptions].sort((a, b) => a.id.localeCompare(b.id)), [...context.data.currentQuestion.options].sort((a, b) => a.id.localeCompare(b.id)));
+        const { renderStaffSvg } = require('../../miniprogram/core/staff-renderer');
+        assert.equal(
+          context.data.staffImage,
+          `data:image/svg+xml;base64,${Buffer.from(renderStaffSvg(context.data.currentQuestion)).toString('base64')}`
+        );
+      }
+
+      assert.deepEqual(getQuestionsByChapterId(chapter.id), originalBank);
+    }
   } finally {
     runtime.restore();
   }
 });
 
-test('judges each answer and navigates with final statistics', () => {
-  const runtime = loadPracticePage({ now: 1000, randomValues: [0.1, 0.8, 0.3] });
+test('samples from the whole chapter using randomness', () => {
+  const runtime = loadPracticePage({ randomValues: [0, 0, 0, 0, 0.999] });
+
+  try {
+    const bank = getQuestionsByChapterId('treble-single');
+    const first = createPageContext(runtime.page);
+    const second = createPageContext(runtime.page);
+    runtime.page.onLoad.call(first, { chapterId: 'treble-single', count: '1' });
+    runtime.page.onLoad.call(second, { chapterId: 'treble-single', count: '1' });
+
+    assert.equal(first.data.currentQuestion.id, bank[0].id);
+    assert.equal(second.data.currentQuestion.id, bank[bank.length - 1].id);
+  } finally {
+    runtime.restore();
+  }
+});
+
+test('all four answer positions are equally reachable and shuffled clicks are judged correctly in every chapter', () => {
+  const runtime = loadPracticePage();
+  try {
+    for (const chapter of getChapters()) {
+      const bank = getQuestionsByChapterId(chapter.id);
+      const originalBank = structuredClone(bank);
+      const positions = [0, 0, 0, 0];
+      const permutations = new Set();
+      for (let fourth = 0; fourth < 4; fourth += 1) {
+        for (let third = 0; third < 3; third += 1) {
+          for (let second = 0; second < 2; second += 1) {
+            const randomValues = [0.5, (fourth + 0.5) / 4, (third + 0.5) / 3, (second + 0.5) / 2];
+            Math.random = () => {
+              assert.ok(randomValues.length > 0);
+              return randomValues.shift();
+            };
+            const context = createPageContext(runtime.page);
+            runtime.page.onLoad.call(context, { chapterId: chapter.id, count: '1' });
+            const { currentQuestion, answerOptions } = context.data;
+            permutations.add(answerOptions.map((option) => option.id).join('|'));
+            const optionIndex = answerOptions.findIndex((option) => isCorrectAnswer(currentQuestion, option));
+            assert.ok(optionIndex >= 0);
+            positions[optionIndex] += 1;
+            assert.deepEqual(new Set(answerOptions), new Set(currentQuestion.options));
+            runtime.page.chooseAnswer.call(context, { currentTarget: { dataset: { optionIndex } } });
+            assert.equal(context.data.correctCount, 1);
+            assert.equal(context.data.wrongCount, 0);
+          }
+        }
+      }
+      assert.equal(permutations.size, 24);
+      assert.deepEqual(positions, [6, 6, 6, 6]);
+      assert.deepEqual(bank, originalBank, 'shuffling does not mutate the bank or its low-to-high notes');
+    }
+  } finally {
+    runtime.restore();
+  }
+});
+
+for (const chapter of getChapters()) {
+  test(`judges ${chapter.id} answers and navigates once with final statistics`, () => {
+    const runtime = loadPracticePage({ now: 1000, randomValues: [0.1, 0.8, 0.3] });
+
+    try {
+      const context = createPageContext(runtime.page);
+      runtime.page.onLoad.call(context, { chapterId: chapter.id, count: '3' });
+
+      for (const [index, correct] of [true, false, true].entries()) {
+        const question = context.data.currentQuestion;
+        const optionIndex = context.data.answerOptions.findIndex((option) =>
+          isCorrectAnswer(question, option) === correct
+        );
+        assert.ok(optionIndex >= 0);
+        runtime.advanceTime(1250);
+        runtime.page.chooseAnswer.call(context, {
+          currentTarget: { dataset: { optionIndex } }
+        });
+
+        assert.equal(context.data.correctCount, index === 2 ? 2 : 1);
+        assert.equal(context.data.wrongCount, index === 0 ? 0 : 1);
+        if (index < 2) {
+          assert.equal(context.data.currentIndex, index + 2);
+          assert.deepEqual(context.data.currentQuestion, context.data.questions[index + 1]);
+          assert.deepEqual(new Set(context.data.answerOptions), new Set(context.data.currentQuestion.options));
+          assert.equal(runtime.getNavigationUrl(), undefined);
+        }
+      }
+
+      assert.equal(runtime.getNavigationUrl(), `/pages/summary/summary?accuracy=67&wrong=1&time=3&chapterId=${chapter.id}&count=3`);
+      assert.doesNotMatch(runtime.getNavigationUrl(), /stars/);
+
+      runtime.page.chooseAnswer.call(context, {
+        currentTarget: { dataset: { optionIndex: 0 } }
+      });
+
+      assert.equal(runtime.getNavigationCount(), 1);
+      assert.equal(context.data.correctCount, 2);
+      assert.equal(context.data.wrongCount, 1);
+    } finally {
+      runtime.restore();
+    }
+  });
+}
+
+test('rejects invalid chapter or count without substituting questions', () => {
+  const runtime = loadPracticePage();
 
   try {
     const context = createPageContext(runtime.page);
-    runtime.page.onLoad.call(context, { chapterId: 'treble-single', count: '2' });
-
-    const firstAnswer = context.data.currentQuestion.options.find((option) =>
-      option.notes[0].pitch === context.data.currentQuestion.notes[0].pitch
-    );
-    runtime.page.chooseAnswer.call(context, {
-      currentTarget: { dataset: { optionIndex: context.data.currentQuestion.options.indexOf(firstAnswer) } }
-    });
-
-    assert.equal(context.data.correctCount, 1);
-    assert.equal(context.data.wrongCount, 0);
-    assert.equal(context.data.currentIndex, 2);
-    assert.deepEqual(context.data.answerOptions, context.data.currentQuestion.options);
-
-    runtime.page.chooseAnswer.call(context, {
-      currentTarget: { dataset: { optionIndex: 0 } }
-    });
-
-    assert.equal(runtime.getNavigationUrl(), '/pages/summary/summary?accuracy=50&wrong=1&time=1');
-    assert.doesNotMatch(runtime.getNavigationUrl(), /stars/);
+    assert.throws(() => runtime.page.onLoad.call(context, { chapterId: 'unknown', count: '5' }), /Invalid chapterId/);
+    for (const count of [undefined, '', '0', '-1', '1.5', 'abc', '18']) {
+      assert.throws(() => runtime.page.onLoad.call(context, { chapterId: 'treble-single', count }), /Invalid question count/);
+    }
+    assert.deepEqual(context.data.questions, []);
+    assert.equal(runtime.getNavigationUrl(), undefined);
   } finally {
     runtime.restore();
   }
@@ -112,4 +240,69 @@ test('practice has no debug finish entry', () => {
   const practiceWxml = fs.readFileSync(practiceWxmlPath, 'utf8');
 
   assert.doesNotMatch(practiceWxml, /结束本轮|finishRound/);
+});
+
+test('saves a wrong chapter answer immediately and removes it when answered correctly', () => {
+  const runtime = loadPracticePage({ randomValues: Array(12).fill(0) });
+  try {
+    const { getMistakes } = require('../../miniprogram/core/mistake-store');
+    const context = createPageContext(runtime.page);
+    const query = { chapterId: 'treble-double', count: '2' };
+    runtime.page.onLoad.call(context, query);
+    const question = context.data.currentQuestion;
+    const wrongIndex = context.data.answerOptions.findIndex((option) => !isCorrectAnswer(question, option));
+    runtime.page.chooseAnswer.call(context, { currentTarget: { dataset: { optionIndex: wrongIndex } } });
+    assert.deepEqual(getMistakes(), [{ questionId: question.id, lastWrongAt: 1000 }]);
+    assert.equal(runtime.getNavigationUrl(), undefined);
+
+    const retry = createPageContext(runtime.page);
+    runtime.page.onLoad.call(retry, query);
+    assert.equal(retry.data.currentQuestion.id, question.id);
+    const rightIndex = retry.data.answerOptions.findIndex((option) => isCorrectAnswer(question, option));
+    runtime.page.chooseAnswer.call(retry, { currentTarget: { dataset: { optionIndex: rightIndex } } });
+    assert.deepEqual(getMistakes(), []);
+  } finally {
+    runtime.restore();
+  }
+});
+
+test('mistake practice uses recent order across chapters, updates storage and reports actual results', () => {
+  const runtime = loadPracticePage();
+  try {
+    const { getMistakes, saveWrongAnswer } = require('../../miniprogram/core/mistake-store');
+    const older = getQuestionsByChapterId('treble-single')[0];
+    const newer = getQuestionsByChapterId('bass-double')[0];
+    saveWrongAnswer(older.id, 100);
+    saveWrongAnswer(newer.id, 200);
+    let randomCalls = 0;
+    Math.random = () => { randomCalls += 1; return 0; };
+    const context = createPageContext(runtime.page);
+    runtime.page.onLoad.call(context, { mode: 'mistakes', count: '5' });
+    assert.equal(context.data.questionCount, 2);
+    assert.deepEqual(context.data.questions, [newer, older]);
+    const { renderStaffSvg } = require('../../miniprogram/core/staff-renderer');
+    for (const correct of [true, false]) {
+      const question = context.data.currentQuestion;
+      assert.equal(context.data.staffImage, `data:image/svg+xml;base64,${Buffer.from(renderStaffSvg(question)).toString('base64')}`);
+      runtime.advanceTime(1500);
+      const optionIndex = context.data.answerOptions.findIndex((option) => isCorrectAnswer(question, option) === correct);
+      runtime.page.chooseAnswer.call(context, { currentTarget: { dataset: { optionIndex } } });
+    }
+    assert.deepEqual(getMistakes(), [{ questionId: older.id, lastWrongAt: 4000 }]);
+    assert.equal(randomCalls, 6, 'only each question’s four answer positions are shuffled');
+    assert.equal(runtime.getNavigationUrl(), '/pages/mistake-summary/mistake-summary?right=1&cleared=1&remaining=1&time=3');
+  } finally {
+    runtime.restore();
+  }
+});
+
+test('empty mistake practice cannot create a substitute question', () => {
+  const runtime = loadPracticePage();
+  try {
+    const context = createPageContext(runtime.page);
+    assert.throws(() => runtime.page.onLoad.call(context, { mode: 'mistakes', count: '5' }), /No mistakes/);
+    assert.equal(runtime.getNavigationUrl(), undefined);
+  } finally {
+    runtime.restore();
+  }
 });

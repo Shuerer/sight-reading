@@ -1,27 +1,37 @@
+const { routes } = require('../../core/routes');
+
 Page({
   data: {
     accuracy: 0,
     wrong: 0,
     time: 0,
+    chapterId: '',
+    count: 0
   },
 
   onLoad(query) {
     this.setData({
-      accuracy: Number(query.accuracy || 0),
-      wrong: Number(query.wrong || 0),
-      time: Number(query.time || 0)
+      accuracy: Number(query.accuracy),
+      wrong: Number(query.wrong),
+      time: Number(query.time),
+      chapterId: query.chapterId,
+      count: Number(query.count)
     });
   },
 
-  goBack() {
-    wx.navigateBack({
-      delta: 1
+  retryPractice() {
+    wx.redirectTo({
+      url: `${routes.practice}?chapterId=${this.data.chapterId}&count=${this.data.count}`
     });
   },
 
-  goHome() {
-    wx.navigateBack({
-      delta: 3
+  goToMistakes() {
+    wx.redirectTo({ url: routes.mistakes });
+  },
+
+  goToChapters() {
+    wx.reLaunch({
+      url: routes.chapters
     });
   }
 });

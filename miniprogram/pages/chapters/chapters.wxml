@@ -1,8 +1,27 @@
 <view class="page chapters-page">
-  <block wx:for="{{chapters}}" wx:key="id">
-    <button class="chapter-card" data-chapter-id="{{item.id}}" bindtap="chooseChapter">
+  <view class="chapter-heading">
+    <view class="music-ornament" aria-hidden="true"></view>
+    <view class="chapter-heading-title">选一章，开始练习</view>
+    <view class="chapter-heading-rule" aria-hidden="true"><text>✦</text></view>
+  </view>
+
+  <view class="chapter-list">
+    <button wx:for="{{chapters}}" wx:key="id" class="chapter-card" data-chapter-id="{{item.id}}" bindtap="chooseChapter" hover-class="chapter-card--pressed" aria-label="{{item.title}}，练习{{selectedCount}}题">
+      <view class="chapter-emblem chapter-emblem--{{item.clef}}" aria-hidden="true"></view>
       <view class="chapter-title">{{item.title}}</view>
-      <view class="chapter-meta">可选题量：{{item.countOptions}}</view>
+      <view class="chapter-arrow" aria-hidden="true">›</view>
     </button>
-  </block>
+  </view>
+
+  <view class="chapter-footer">
+    <view class="quantity-panel">
+      <view class="quantity-heading">每轮题量</view>
+      <view class="count-row">
+        <button wx:for="{{countOptions}}" wx:key="*this" class="count-button {{selectedCount === item ? 'count-button--active' : ''}}" data-count="{{item}}" bindtap="chooseCount" hover-class="count-button--pressed" aria-label="{{item}}题{{selectedCount === item ? '，已选中' : ''}}">
+          <text class="count-value">{{item}}</text><text class="count-unit">题</text>
+        </button>
+      </view>
+      <view class="quantity-hint">已记住题量，点击章节即可开始</view>
+    </view>
+  </view>
 </view>

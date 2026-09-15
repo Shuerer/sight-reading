@@ -1,18 +1,19 @@
-<view class="page practice-page" wx:if="{{chapter}}">
+<view class="page practice-page" wx:if="{{currentQuestion}}">
   <view class="practice-top">
-    <view class="chapter-title">{{chapter.title}}</view>
+    <view class="chapter-title">{{isMistakePractice ? '错题练习' : chapter.title}}</view>
+    <view class="practice-progress-label">第 {{currentIndex}} / {{questionCount}} 题</view>
     <view class="potion-track">
-      <view class="potion-fill"></view>
-      <view class="clef-marker">𝄞</view>
+      <view class="potion-fill" style="width: {{currentIndex / questionCount * 100}}%;"></view>
+      <view class="clef-marker" style="left: {{currentIndex / questionCount * 100}}%;">𝄞</view>
     </view>
   </view>
 
   <view class="question-area">
-    <view class="staff-placeholder">五线谱题目区</view>
+    <image class="staff-image" src="{{staffImage}}" mode="widthFix" />
   </view>
 
   <view class="option-area">
-    <button wx:for="{{answerOptions}}" wx:key="id" class="answer-button">
+    <button wx:for="{{answerOptions}}" wx:key="id" class="answer-button" data-option-index="{{index}}" bindtap="chooseAnswer">
       <view class="answer-notes">
         <text
           wx:for="{{item.notes}}"
@@ -23,6 +24,4 @@
       </view>
     </button>
   </view>
-
-  <button class="debug-finish" bindtap="finishRound">结束本轮</button>
 </view>

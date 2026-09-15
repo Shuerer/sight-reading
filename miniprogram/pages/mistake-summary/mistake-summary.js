@@ -1,3 +1,5 @@
+const { routes } = require('../../core/routes');
+
 Page({
   data: {
     rightCount: 0,
@@ -8,16 +10,20 @@ Page({
 
   onLoad(query) {
     this.setData({
-      rightCount: Number(query.right || 0),
-      clearedCount: Number(query.cleared || 0),
-      remainingCount: Number(query.remaining || 0),
-      time: Number(query.time || 0)
+      rightCount: Number(query.right),
+      clearedCount: Number(query.cleared),
+      remainingCount: Number(query.remaining),
+      time: Number(query.time)
     });
   },
 
+  continuePractice() {
+    wx.redirectTo({ url: routes.mistakes });
+  },
+
   goHome() {
-    wx.navigateBack({
-      delta: 10
+    wx.reLaunch({
+      url: routes.home
     });
   }
 });

@@ -1,0 +1,7 @@
+Tool: built-in image_gen
+Final asset: miniprogram/assets/home/figma-home.png
+Original backup: output/home-before-watermark-removal.png
+Integration: retain original pixels outside the bottom-right repair region; composite only the generated corner with a narrow blended edge.
+
+Final prompt:
+Use case: precise-object-edit. Edit target: the supplied existing WeChat mini-program homepage image. Remove ONLY the white watermark text “豆包AI生成” and its shadow at the extreme bottom-right corner. Seamlessly reconstruct the covered tan parchment texture, brown paper curl and shadow in that tiny corner. Preserve the entire rest of the image exactly: all four cards, their exact positions, borders, illustrations, musical staff decorations, colors and Chinese text (“快速识谱”, “错题本”, “乐理手札”, “纳音开发中，敬请期待”). Do not redesign, crop, zoom, change fonts or add anything. Keep the original 1600×2848 pixel dimensions and framing. Output a clean PNG homepage asset with no watermark.
