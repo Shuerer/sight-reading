@@ -5,7 +5,8 @@
     "pages/practice/practice",
     "pages/summary/summary",
     "pages/mistakes/mistakes",
-    "pages/mistake-summary/mistake-summary"
+    "pages/mistake-summary/mistake-summary",
+    "pages/nayin-lab/index"
   ],
   "window": {
     "navigationBarTitleText": "无脑识谱",

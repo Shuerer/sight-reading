@@ -1,0 +1,112 @@
+<view class="page lab-page">
+  <view class="lab-header">
+    <view class="lab-kicker">INTERNAL SOUND STUDY · {{score.ruleVersion}}</view>
+    <view class="lab-title-row">
+      <view>
+        <view class="lab-title">纳音音乐盒</view>
+        <view class="lab-subtitle">把律吕坐标转成一段可解释的现代旋律</view>
+      </view>
+      <view class="seal">试</view>
+    </view>
+  </view>
+
+  <view class="card control-card">
+    <view class="section-label">六十甲子</view>
+    <picker mode="selector" range="{{ganzhiOptions}}" value="{{selectedIndex}}" bindchange="onGanzhiChange">
+      <view class="picker-field">
+        <text>{{selectedLabel}}</text>
+        <text class="picker-arrow">⌄</text>
+      </view>
+    </picker>
+
+    <button class="generate-button" hover-class="button-pressed" bindtap="generate">生成旋律</button>
+
+    <view class="transport">
+      <button class="transport-button transport-button--play" hover-class="button-pressed" bindtap="play" disabled="{{isPlaying}}">▶ 播放</button>
+      <button class="transport-button" hover-class="button-pressed" bindtap="stopPlayback" disabled="{{!isPlaying}}">■ 停止</button>
+    </view>
+
+    <view class="progress-row">
+      <text>{{elapsedLabel}}</text>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+      </view>
+      <text>{{durationLabel}}</text>
+    </view>
+  </view>
+
+  <block wx:if="{{score}}">
+    <view class="card identity-card">
+      <view class="identity-heading">
+        <view>
+          <view class="identity-ganzhi">{{score.source.ganzhi}}</view>
+          <view class="identity-nayin">{{score.source.nayin}} · {{score.source.element}}</view>
+        </view>
+        <view class="meter-pill">{{score.meter}} · {{score.bpm}} BPM</view>
+      </view>
+
+      <view class="coordinate-grid">
+        <view class="coordinate-item">
+          <text class="coordinate-label">主音律位</text>
+          <text class="coordinate-value">{{score.source.mainLu}}</text>
+        </view>
+        <view class="coordinate-item">
+          <text class="coordinate-label">宫系统</text>
+          <text class="coordinate-value">{{score.source.gongLu}}</text>
+        </view>
+        <view class="coordinate-item">
+          <text class="coordinate-label">五声身份</text>
+          <text class="coordinate-value">{{score.source.mode}}</text>
+        </view>
+        <view class="coordinate-item">
+          <text class="coordinate-label">现代近似主音</text>
+          <text class="coordinate-value">{{score.tuning.mainPitch}}</text>
+        </view>
+      </view>
+
+      <view class="scale-line">
+        <text class="coordinate-label">可用音列</text>
+        <text class="scale-notes">{{score.tuning.scaleLabel}}</text>
+      </view>
+    </view>
+
+    <view class="card rule-card">
+      <view class="card-title">规则解释卡</view>
+
+      <view class="evidence-block evidence-block--classic">
+        <view class="evidence-tag">古籍直载</view>
+        <view class="evidence-title">六十音声音坐标</view>
+        <view class="evidence-copy">{{score.source.mainLu}}为主音律位，在{{score.source.gongLu}}宫系统中担当{{score.source.mode}}。宫系统不是主音。</view>
+      </view>
+
+      <view class="evidence-block evidence-block--image">
+        <view class="evidence-tag">后世取象</view>
+        <view class="evidence-title">{{score.source.nayin}}用于声学材质</view>
+        <view class="evidence-copy">取{{score.source.element}}的听感方向：{{score.sound.description}}。不据此作吉凶或命理判断。</view>
+      </view>
+
+      <view class="evidence-block evidence-block--modern">
+        <view class="evidence-tag">现代创作</view>
+        <view class="evidence-title">确定性作曲规则</view>
+        <view class="evidence-copy">{{score.rhythm.densitySource}}；{{score.rhythm.rotationSource}}。固定 seed、四小节、句尾回到主音。</view>
+      </view>
+
+      <view class="tuning-notice">{{score.tuning.notice}}</view>
+    </view>
+
+    <view class="card notes-card">
+      <view class="notes-heading">
+        <view class="card-title">生成事件</view>
+        <view class="event-count">4 小节 · {{displayEvents.length}} 个事件</view>
+      </view>
+      <view class="event-list">
+        <view wx:for="{{displayEvents}}" wx:key="key" class="event-chip {{item.isRest ? 'event-chip--rest' : ''}}">
+          <text class="event-kind">{{item.kind}}</text>
+          <text class="event-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="lab-footnote">本页仅供研发试听，不连接首页，不上传数据，不调用外部生成服务。</view>
+  </block>
+</view>
