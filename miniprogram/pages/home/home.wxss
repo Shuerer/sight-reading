@@ -1,66 +1,134 @@
 .home-page {
   min-height: 100vh;
   padding: 0;
-  background: #c99458;
+  overflow-x: hidden;
+  background: #f4dca6;
 }
 
-.home-canvas {
+.home-shell {
   position: relative;
   width: 100vw;
-  height: 178vw;
-  margin: 0 auto;
-  overflow: hidden;
+  min-height: 216vw;
+  padding: 410rpx 44rpx 170rpx;
+  box-sizing: border-box;
+  background-image: url('/assets/home/parchment-background.png');
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
-.home-image {
+.home-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.home-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  width: calc(50% - 8rpx);
+  height: calc(64.74vw - 67rpx);
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 30rpx 16rpx 18rpx;
+  border: 2rpx solid #ad7f46;
+  border-radius: 28rpx;
+  background: linear-gradient(180deg, rgba(255, 252, 244, 0.98), rgba(255, 245, 218, 0.97));
+  box-shadow: 0 11rpx 22rpx rgba(0, 0, 0, 0.24);
+  margin-bottom: 16rpx;
+}
+
+.home-card:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 7rpx 14rpx rgba(0, 0, 0, 0.2);
+}
+
+.home-card--disabled {
+  box-shadow: 0 11rpx 22rpx rgba(0, 0, 0, 0.18);
+}
+
+.home-card-title {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  color: #5a2b16;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.home-card-title--bottom {
+  margin-top: -2rpx;
+}
+
+.home-card-art {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 
-.home-hotspot {
-  position: absolute;
-  z-index: 2;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 30rpx;
-  background: transparent;
-  line-height: 1;
+.home-card-art--practice {
+  margin-top: 24rpx;
+  transform: scale(1.06);
 }
 
-.home-hotspot::after {
-  border: 0;
+.home-card-art--mistakes {
+  width: 82%;
+  margin-top: 18rpx;
 }
 
-.home-hotspot--active {
-  background: rgba(255, 255, 255, 0.16);
+.home-card-art--journal {
+  width: 92%;
+  flex: 1 1 auto;
+  margin-top: 6rpx;
+  margin-bottom: -4rpx;
 }
 
-.home-hotspot--practice {
-  left: 5.2%;
-  top: 19.1%;
-  width: 43%;
-  height: 32.9%;
+.home-card-art--nayin {
+  width: 88%;
+  flex: 1 1 auto;
+  margin-top: 4rpx;
+  margin-bottom: 6rpx;
 }
 
-.home-hotspot--mistakes {
-  right: 5.2%;
-  top: 19.1%;
-  width: 43%;
-  height: 32.9%;
+.home-card-caption {
+  flex: 0 0 auto;
+  color: #5a2b16;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
-.home-hotspot--manual {
-  left: 5.2%;
-  top: 54%;
-  width: 43%;
-  height: 32.9%;
-}
+@media (max-width: 340px) {
+  .home-shell {
+    padding-left: 32rpx;
+    padding-right: 32rpx;
+  }
 
-.home-hotspot--nayin {
-  right: 5.2%;
-  top: 54%;
-  width: 43%;
-  height: 32.9%;
+  .home-card {
+    width: calc(50% - 8rpx);
+    height: calc(64.74vw - 52rpx);
+    padding-left: 10rpx;
+    padding-right: 10rpx;
+  }
+
+  .home-card-title {
+    font-size: 28rpx;
+  }
+
+  .home-card-caption {
+    font-size: 19rpx;
+  }
 }

@@ -5,14 +5,23 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '../..');
 const homeWxmlPath = path.join(root, 'miniprogram/pages/home/home.wxml');
-const homeAssetPath = path.join(root, 'miniprogram/assets/home/figma-home.png');
+const homeAssets = [
+  'parchment-background.png',
+  'practice-illustration.png',
+  'mistake-illustration.png',
+  'journal-illustration.png',
+  'nayin-illustration.png'
+];
 
-test('home uses the Figma visual asset with four entry hit areas', () => {
+test('home uses structured cards with local visual assets', () => {
   const wxml = fs.readFileSync(homeWxmlPath, 'utf8');
 
-  assert.match(wxml, /src="\/assets\/home\/figma-home\.png"/);
+  assert.doesNotMatch(wxml, /figma-home\.png/);
+  assert.match(wxml, /class="home-grid"/);
+  assert.equal((wxml.match(/class="home-card(?:\s|"|--)/g) || []).length, 4);
   assert.match(wxml, /bindtap="goToChapters"/);
   assert.match(wxml, /bindtap="goToMistakes"/);
-  assert.equal((wxml.match(/<(button|view)\s+class="home-hotspot/g) || []).length, 4);
-  assert.ok(fs.existsSync(homeAssetPath));
+  for (const asset of homeAssets) {
+    assert.ok(fs.existsSync(path.join(root, 'miniprogram/assets/home', asset)), asset);
+  }
 });

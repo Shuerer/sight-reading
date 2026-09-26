@@ -1,22 +1,25 @@
 <view class="page home-page">
-  <view class="home-canvas">
-    <image class="home-image" src="/assets/home/figma-home.png" mode="aspectFill" />
+  <view class="home-shell">
+    <view class="home-grid" aria-label="功能入口">
+      <view class="home-card" aria-label="快速识谱" bindtap="goToChapters">
+        <view class="home-card-title">快速识谱</view>
+        <image class="home-card-art home-card-art--practice" src="/assets/home/practice-illustration.png" mode="aspectFit" />
+      </view>
 
-    <button
-      class="home-hotspot home-hotspot--practice"
-      aria-label="快速识谱"
-      hover-class="home-hotspot--active"
-      bindtap="goToChapters"
-    ></button>
+      <view class="home-card" aria-label="错题本" bindtap="goToMistakes">
+        <view class="home-card-title">错题本</view>
+        <image class="home-card-art home-card-art--mistakes" src="/assets/home/mistake-illustration.png" mode="aspectFit" />
+      </view>
 
-    <button
-      class="home-hotspot home-hotspot--mistakes"
-      aria-label="错题本"
-      hover-class="home-hotspot--active"
-      bindtap="goToMistakes"
-    ></button>
+      <view class="home-card home-card--disabled" aria-label="乐理手札">
+        <image class="home-card-art home-card-art--journal" src="/assets/home/journal-illustration.png" mode="aspectFit" />
+        <view class="home-card-title home-card-title--bottom">乐理手札</view>
+      </view>
 
-    <view class="home-hotspot home-hotspot--manual" aria-label="乐理手札"></view>
-    <view class="home-hotspot home-hotspot--nayin" aria-label="纳音开发中，敬请期待"></view>
+      <view class="home-card home-card--disabled" aria-label="纳音开发中，敬请期待">
+        <image class="home-card-art home-card-art--nayin" src="/assets/home/nayin-illustration.png" mode="aspectFit" />
+        <view class="home-card-caption">纳音开发中，敬请期待</view>
+      </view>
+    </view>
   </view>
 </view>
