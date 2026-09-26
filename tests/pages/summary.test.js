@@ -14,6 +14,7 @@ function withPage(name, check) {
     reLaunch: ({ url }) => navigations.push({ method: 'reLaunch', url })
   };
   try {
+    delete require.cache[require.resolve(`../../miniprogram/pages/${name}/${name}`)];
     require(`../../miniprogram/pages/${name}/${name}`);
     const context = { ...page, data: { ...page.data }, setData(data) { Object.assign(this.data, data); } };
     const wxml = fs.readFileSync(require.resolve(`../../miniprogram/pages/${name}/${name}.wxml`), 'utf8');
@@ -43,6 +44,34 @@ test('chapter summary retries with original parameters and routes every button',
     assert.match(wxml, /bindtap="goToMistakes"/);
     assert.match(wxml, /bindtap="goToChapters"/);
     assert.equal((wxml.match(/<view\b/g) || []).length, (wxml.match(/<\/view>/g) || []).length);
+  });
+});
+
+test('chapter summary shows accuracy and speed independently in every chapter', () => {
+  const { getChapters } = require('../../miniprogram/core/chapters');
+  withPage('summary', (page, navigations, wxml) => {
+    for (const chapter of getChapters()) {
+      for (const [count, wrong, time, accuracyRating, speedRating] of [
+        [10, 1, 13, '优秀', '良好'],
+        [5, 3, 5, '加油', '优秀'],
+        [5, 0, 5.001, '优秀', '良好'],
+        [5, 0, 8.001, '优秀', '及格'],
+        [5, 0, 10.001, '优秀', '加油'],
+        [15, 3, 24, '良好', '良好'],
+        [15, 6, 30, '及格', '及格']
+      ]) {
+        page.onLoad({
+          accuracy: String(Math.round((count - wrong) / count * 100)),
+          wrong: String(wrong), time: String(time), chapterId: chapter.id, count: String(count)
+        });
+        assert.equal(page.data.accuracyRating, accuracyRating);
+        assert.equal(page.data.speedRating, speedRating);
+        assert.equal(page.data.time, time);
+      }
+    }
+    assert.match(wxml, /{{accuracyRating}}/);
+    assert.match(wxml, /{{speedRating}}/);
+    assert.deepEqual(navigations, []);
   });
 });
 

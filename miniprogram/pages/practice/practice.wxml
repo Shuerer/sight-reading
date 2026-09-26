@@ -6,6 +6,14 @@
       <view class="potion-fill" style="width: {{currentIndex / questionCount * 100}}%;"></view>
       <view class="clef-marker" style="left: {{currentIndex / questionCount * 100}}%;">𝄞</view>
     </view>
+    <view class="speed-guide" wx:if="{{!isMistakePractice}}">
+      <view class="speed-guide-title">本轮速度评价 · {{questionCount}}题总用时</view>
+      <view class="speed-guide-standards">
+        <text class="speed-guide-excellent">优秀 ≤{{speedThresholds.excellent}}秒</text>
+        <text>良好 ≤{{speedThresholds.good}}秒</text>
+        <text>及格 ≤{{speedThresholds.pass}}秒</text>
+      </view>
+    </view>
   </view>
 
   <view class="question-area">

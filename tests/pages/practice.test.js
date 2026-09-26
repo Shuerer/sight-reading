@@ -92,12 +92,20 @@ test('loads the requested number of unique questions and current options', () =>
       const bank = getQuestionsByChapterId(chapter.id);
       const originalBank = JSON.parse(JSON.stringify(bank));
 
-      for (const count of [5, bank.length]) {
+      for (const count of [5, 10, 15, bank.length]) {
         const context = createPageContext(runtime.page);
         runtime.page.onLoad.call(context, { chapterId: chapter.id, count: String(count) });
 
         assert.equal(context.data.chapter.id, chapter.id);
         assert.equal(context.data.questionCount, count);
+        const expectedThresholds = {
+          5: { excellent: 5, good: 8, pass: 10 },
+          10: { excellent: 10, good: 16, pass: 20 },
+          15: { excellent: 15, good: 24, pass: 30 }
+        };
+        if (expectedThresholds[count]) {
+          assert.deepEqual(context.data.speedThresholds, expectedThresholds[count]);
+        }
         assert.equal(context.data.questions.length, count);
         assert.equal(new Set(context.data.questions.map((question) => question.id)).size, count);
         for (const question of context.data.questions) {
@@ -204,7 +212,7 @@ for (const chapter of getChapters()) {
         }
       }
 
-      assert.equal(runtime.getNavigationUrl(), `/pages/summary/summary?accuracy=67&wrong=1&time=3&chapterId=${chapter.id}&count=3`);
+      assert.equal(runtime.getNavigationUrl(), `/pages/summary/summary?accuracy=67&wrong=1&time=3.75&chapterId=${chapter.id}&count=3`);
       assert.doesNotMatch(runtime.getNavigationUrl(), /stars/);
 
       runtime.page.chooseAnswer.call(context, {
@@ -219,6 +227,27 @@ for (const chapter of getChapters()) {
     }
   });
 }
+
+test('chapter completion preserves milliseconds across navigation for speed rating', () => {
+  const runtime = loadPracticePage();
+  try {
+    const { getSpeedRating } = require('../../miniprogram/core/practice-rating');
+    const context = createPageContext(runtime.page);
+    runtime.page.onLoad.call(context, { chapterId: 'treble-single', count: '5' });
+    for (let index = 0; index < 5; index += 1) {
+      runtime.advanceTime(index === 4 ? 1001 : 1000);
+      const optionIndex = context.data.answerOptions.findIndex((option) =>
+        isCorrectAnswer(context.data.currentQuestion, option)
+      );
+      runtime.page.chooseAnswer.call(context, { currentTarget: { dataset: { optionIndex } } });
+    }
+    const params = new URL(runtime.getNavigationUrl(), 'https://test.local').searchParams;
+    assert.equal(params.get('time'), '5.001');
+    assert.equal(getSpeedRating(Number(params.get('count')), Number(params.get('time'))), '良好');
+  } finally {
+    runtime.restore();
+  }
+});
 
 test('rejects invalid chapter or count without substituting questions', () => {
   const runtime = loadPracticePage();
@@ -279,6 +308,7 @@ test('mistake practice uses recent order across chapters, updates storage and re
     const context = createPageContext(runtime.page);
     runtime.page.onLoad.call(context, { mode: 'mistakes', count: '5' });
     assert.equal(context.data.questionCount, 2);
+    assert.equal(context.data.speedThresholds, null);
     assert.deepEqual(context.data.questions, [newer, older]);
     const { renderStaffSvg } = require('../../miniprogram/core/staff-renderer');
     for (const correct of [true, false]) {

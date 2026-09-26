@@ -1,21 +1,29 @@
 const { routes } = require('../../core/routes');
+const { getAccuracyRating, getSpeedRating } = require('../../core/practice-rating');
 
 Page({
   data: {
     accuracy: 0,
     wrong: 0,
     time: 0,
+    accuracyRating: '',
+    speedRating: '',
     chapterId: '',
     count: 0
   },
 
   onLoad(query) {
+    const count = Number(query.count);
+    const wrong = Number(query.wrong);
+    const time = Number(query.time);
     this.setData({
       accuracy: Number(query.accuracy),
-      wrong: Number(query.wrong),
-      time: Number(query.time),
+      wrong,
+      time,
+      accuracyRating: getAccuracyRating(count - wrong, count),
+      speedRating: getSpeedRating(count, time),
       chapterId: query.chapterId,
-      count: Number(query.count)
+      count
     });
   },
 

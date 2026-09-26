@@ -2,9 +2,18 @@
   <view class="result-decoration" aria-hidden="true">✦</view>
   <view class="result-heading">本轮练习完成</view>
   <view class="result-grid">
-    <view class="result-item result-item--hero"><view class="result-label">准确率</view><view class="result-value">{{accuracy}}<text class="result-unit">%</text></view></view>
+    <view class="result-item result-item--hero">
+      <view class="result-label">正确率</view>
+      <view class="result-value">{{accuracy}}<text class="result-unit">%</text></view>
+      <view class="result-rating {{accuracyRating === '优秀' ? 'result-rating--excellent' : ''}}">{{accuracyRating}}</view>
+      <view class="result-detail">答对 {{count - wrong}}/{{count}} 题</view>
+    </view>
     <view class="result-item"><view class="result-label">错题</view><view class="result-value">{{wrong}}<text class="result-unit">题</text></view></view>
-    <view class="result-item"><view class="result-label">用时</view><view class="result-value">{{time}}<text class="result-unit">秒</text></view></view>
+    <view class="result-item">
+      <view class="result-label">用时</view>
+      <view class="result-value">{{time}}<text class="result-unit">秒</text></view>
+      <view class="result-rating {{speedRating === '优秀' ? 'result-rating--excellent' : ''}}">速度 · {{speedRating}}</view>
+    </view>
   </view>
 
   <button class="primary-button" bindtap="retryPractice">再练一次</button>

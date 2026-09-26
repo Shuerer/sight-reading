@@ -23,6 +23,11 @@
   font-family: serif; font-size: 29rpx;
   box-shadow: 0 0 12rpx #dba64890; transition: left 200ms ease;
 }
+.speed-guide { margin-top: 26rpx; text-align: center; }
+.speed-guide-title { color: #8a633a; font-size: 22rpx; line-height: 1.5; }
+.speed-guide-standards { display: flex; justify-content: space-between; gap: 12rpx; margin-top: 10rpx; color: #52696a; font-size: 24rpx; line-height: 1.5; }
+.speed-guide-standards text { white-space: nowrap; }
+.speed-guide-excellent { color: #94651e; font-weight: 600; }
 .question-area {
   flex: 1; min-height: 400rpx; display: flex; flex-direction: column;
   justify-content: center; padding: 24rpx 0;

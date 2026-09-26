@@ -1,6 +1,7 @@
 const { getChapterById } = require('../../core/chapters');
 const { getQuestionsByChapterId, getQuestionById } = require('../../core/question-bank');
 const { isCorrectAnswer } = require('../../core/question-model');
+const { getSpeedThresholds } = require('../../core/practice-rating');
 const { routes } = require('../../core/routes');
 const { renderStaffSvg } = require('../../core/staff-renderer');
 const { getMistakes, saveWrongAnswer, removeMistake } = require('../../core/mistake-store');
@@ -25,6 +26,7 @@ Page({
     chapter: null,
     isMistakePractice: false,
     questionCount: 0,
+    speedThresholds: null,
     questions: [],
     currentIndex: 1,
     currentQuestion: null,
@@ -70,6 +72,7 @@ Page({
       chapter,
       isMistakePractice,
       questionCount,
+      speedThresholds: isMistakePractice ? null : getSpeedThresholds(questionCount),
       questions: questions.slice(0, questionCount),
       currentIndex: 1,
       currentQuestion: questions[0],
@@ -85,6 +88,7 @@ Page({
     const { questions, questionCount, currentIndex, currentQuestion, correctCount, wrongCount } = this.data;
     if (correctCount + wrongCount === questionCount) return;
 
+    const answeredAt = Date.now();
     const option = this.data.answerOptions[event.currentTarget.dataset.optionIndex];
     const correct = isCorrectAnswer(currentQuestion, option);
     const nextCorrectCount = correctCount + (correct ? 1 : 0);
@@ -100,9 +104,9 @@ Page({
 
     if (currentIndex === questionCount) {
       const accuracy = Math.round(nextCorrectCount / questionCount * 100);
-      const time = Math.floor((Date.now() - this.startedAt) / 1000);
+      const time = (answeredAt - this.startedAt) / 1000;
       const url = this.data.isMistakePractice
-        ? `${routes.mistakeSummary}?right=${nextCorrectCount}&cleared=${clearedCount}&remaining=${getMistakes().length}&time=${time}`
+        ? `${routes.mistakeSummary}?right=${nextCorrectCount}&cleared=${clearedCount}&remaining=${getMistakes().length}&time=${Math.floor(time)}`
         : `${routes.summary}?accuracy=${accuracy}&wrong=${nextWrongCount}&time=${time}&chapterId=${this.data.chapter.id}&count=${questionCount}`;
       wx.redirectTo({
         url
