@@ -11,7 +11,19 @@ const STAFF_LAYOUT = {
 };
 const STAFF_LINE_STEPS = [8, 6, 4, 2, 0];
 const LEDGER_LINE_HALF_WIDTH = 32;
-const NOTE_RENDER = { headWidth: 34, headHeight: 24, strokeWidth: 3 };
+const NOTE_HEAD_ROTATION = -15;
+const NOTE_HEAD_ASPECT_RATIO = 34 / 24;
+const noteHeadAngle = NOTE_HEAD_ROTATION * Math.PI / 180;
+// A tilted ellipse must span exactly one staff space vertically.
+const noteHeadHeight = STAFF_LAYOUT.staffGap / Math.hypot(
+  NOTE_HEAD_ASPECT_RATIO * Math.sin(noteHeadAngle), Math.cos(noteHeadAngle)
+);
+const NOTE_RENDER = {
+  headWidth: noteHeadHeight * NOTE_HEAD_ASPECT_RATIO,
+  headHeight: noteHeadHeight,
+  rotation: NOTE_HEAD_ROTATION,
+  strokeWidth: 3
+};
 const CLEF_VISUAL = {
   treble: { glyph: '𝄞', anchorStep: 2, glyphAnchorX: 150, fontSize: 230 },
   bass: {
@@ -77,7 +89,7 @@ function renderStaffSvg(question) {
     `<line x1="${line.x1}" x2="${line.x2}" y1="${line.y}" y2="${line.y}"/>`
   ).join('');
   const notes = scene.notes.map((note) =>
-    `<ellipse cx="${note.x}" cy="${note.y}" rx="${NOTE_RENDER.headWidth / 2}" ry="${NOTE_RENDER.headHeight / 2}" transform="rotate(-15 ${note.x} ${note.y})"/>`
+    `<ellipse cx="${note.x}" cy="${note.y}" rx="${NOTE_RENDER.headWidth / 2}" ry="${NOTE_RENDER.headHeight / 2}" transform="rotate(${NOTE_RENDER.rotation} ${note.x} ${note.y})"/>`
   ).join('');
   const { clef } = scene;
   const dots = clef.dots.map((dot) =>
