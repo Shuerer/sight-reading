@@ -1,0 +1,23 @@
+[
+  {
+    "page": 9,
+    "filename": "01-front-eighth.wav",
+    "name": "前八后十六",
+    "x": 524,
+    "y": 554
+  },
+  {
+    "page": 9,
+    "filename": "02-back-eighth.wav",
+    "name": "前十六后八",
+    "x": 524,
+    "y": 854
+  },
+  {
+    "page": 9,
+    "filename": "03-syncopation.wav",
+    "name": "小切分",
+    "x": 524,
+    "y": 1162
+  }
+]
