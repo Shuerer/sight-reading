@@ -1,0 +1,214 @@
+.notebook-page {
+  min-height: 100vh;
+  padding: 40rpx 32rpx calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.notebook-paper {
+  min-height: 800rpx;
+  box-sizing: border-box;
+  padding: 48rpx 28rpx 64rpx;
+  border: 2rpx solid #b28b52;
+  border-radius: 28rpx;
+  background: linear-gradient(155deg, #fffdf2, #fff2d1);
+  box-shadow: inset 0 0 0 8rpx #fff9e5, 0 12rpx 24rpx #80572820;
+  text-align: center;
+}
+
+.notebook-eyebrow {
+  color: #8b775c;
+  font-size: 24rpx;
+  letter-spacing: 6rpx;
+}
+
+.notebook-title {
+  margin-top: 16rpx;
+  color: #674024;
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  font-size: 58rpx;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+}
+
+.notebook-rule {
+  width: 100rpx;
+  height: 2rpx;
+  margin: 26rpx auto 20rpx;
+  background: #c29b59;
+}
+
+.notebook-cover {
+  display: block;
+  width: 360rpx;
+  max-width: 86%;
+  height: 360rpx;
+  margin: 0 auto 18rpx;
+}
+
+.notebook-status {
+  color: #725335;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.notebook-description {
+  margin-top: 16rpx;
+  color: #917b61;
+  font-size: 27rpx;
+  line-height: 1.8;
+}
+
+.contact-fab {
+  position: fixed;
+  right: 30rpx;
+  bottom: calc(36rpx + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  min-width: 100px;
+  min-height: 48px;
+  margin: 0;
+  padding: 18rpx 28rpx;
+  border: 2rpx solid #52757f;
+  border-radius: 100rpx;
+  background: #577e89;
+  box-shadow: inset 0 2rpx 0 #8da9ae, 0 8rpx 18rpx #405b6433;
+  color: #fff9e9;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.contact-fab--pressed { opacity: .85; }
+
+.contact-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  width: 34rpx;
+  height: 26rpx;
+  border: 2rpx solid currentColor;
+  border-radius: 8rpx;
+}
+
+.contact-icon::after {
+  position: absolute;
+  left: 5rpx;
+  bottom: -6rpx;
+  width: 7rpx;
+  height: 7rpx;
+  border-left: 2rpx solid currentColor;
+  background: #577e89;
+  transform: skewY(-35deg);
+  content: '';
+}
+
+.contact-icon view {
+  width: 4rpx;
+  height: 4rpx;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.contact-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+}
+
+.contact-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #34271766;
+}
+
+.contact-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28rpx 32rpx calc(28rpx + env(safe-area-inset-bottom));
+  border: 2rpx solid #c3a472;
+  border-bottom: 0;
+  border-radius: 32rpx 32rpx 0 0;
+  background: #fff8e8;
+}
+
+.contact-header, .contact-option-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.contact-title { font-size: 36rpx; font-weight: 600; }
+
+.contact-close {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 -8rpx 0 0;
+  padding: 14rpx 10rpx;
+  background: transparent;
+  color: #846c50;
+  font-size: 26rpx;
+}
+
+.contact-description {
+  margin: 0 0 28rpx;
+  color: #8c7457;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.contact-option {
+  padding: 24rpx;
+  border: 2rpx solid #ded0b4;
+  border-radius: 20rpx;
+  background: #fffdf6;
+}
+
+.contact-option + .contact-option { margin-top: 20rpx; }
+.contact-option-title { font-size: 29rpx; font-weight: 600; }
+
+.contact-status {
+  flex-shrink: 0;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #f1eadc;
+  color: #8f806b;
+  font-size: 22rpx;
+}
+
+.contact-option-description {
+  margin-top: 12rpx;
+  color: #8c795f;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.contact-wechat-id {
+  margin-top: 16rpx;
+  color: #527781;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+
+.contact-action {
+  min-height: 44px;
+  margin-top: 20rpx;
+  padding: 22rpx 16rpx;
+  font-size: 28rpx;
+}
+
+.contact-action[disabled] {
+  border-color: #ddd4c1;
+  background: #eee8db;
+  box-shadow: none;
+  color: #9a8e79;
+}

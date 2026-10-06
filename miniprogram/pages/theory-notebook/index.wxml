@@ -1,0 +1,45 @@
+<view class="page notebook-page">
+  <view class="notebook-paper">
+    <view class="notebook-eyebrow">从一枚音符开始</view>
+    <view class="notebook-title">乐理手札</view>
+    <view class="notebook-rule" aria-hidden="true"></view>
+    <image class="notebook-cover" src="/assets/home-release/journal-illustration.png" mode="aspectFit" aria-hidden="true" />
+    <view class="notebook-status">手札内容整理中</view>
+    <view class="notebook-description">乐理基础知识将在这里陆续更新。</view>
+  </view>
+
+  <button class="contact-fab" aria-label="联系人工客服" bindtap="openContactPanel" hover-class="contact-fab--pressed">
+    <view class="contact-icon" aria-hidden="true"><view></view><view></view><view></view></view>
+    <text>客服</text>
+  </button>
+
+  <view wx:if="{{contactPanelOpen}}" class="contact-overlay">
+    <view class="contact-backdrop" bindtap="closeContactPanel" catchtouchmove="preventBackgroundScroll" aria-hidden="true"></view>
+    <view class="contact-panel" role="dialog" aria-label="联系人工客服">
+      <view class="contact-header">
+        <view class="contact-title">联系人工客服</view>
+        <button class="contact-close" aria-label="关闭客服面板" bindtap="closeContactPanel">关闭</button>
+      </view>
+      <view class="contact-description">阅读中有疑问，欢迎留言咨询</view>
+
+      <view class="contact-option">
+        <view class="contact-option-heading">
+          <text class="contact-option-title">小程序人工客服</text>
+          <text wx:if="{{!customerServiceReady}}" class="contact-status">暂未开放</text>
+        </view>
+        <view class="contact-option-description">通过微信客服会话与我们联系。</view>
+        <button class="primary-button contact-action" open-type="contact" session-from="theory-notebook" disabled="{{!customerServiceReady}}">联系人工客服</button>
+      </view>
+
+      <view class="contact-option">
+        <view class="contact-option-heading">
+          <text class="contact-option-title">添加个人微信</text>
+          <text wx:if="{{!personalWechatId}}" class="contact-status">暂未开放</text>
+        </view>
+        <view wx:if="{{personalWechatId}}" class="contact-wechat-id"><text selectable="true">微信号：{{personalWechatId}}</text></view>
+        <view class="contact-option-description">如有需要，可自行添加微信咨询。</view>
+        <button class="secondary-button contact-action" bindtap="copyWechatId" disabled="{{!personalWechatId}}">复制微信号</button>
+      </view>
+    </view>
+  </view>
+</view>

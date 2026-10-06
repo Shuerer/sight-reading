@@ -1,7 +1,12 @@
 {
   "description": "无脑识谱",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "assets/home"
+      }
+    ],
     "include": []
   },
   "setting": {
@@ -10,7 +15,7 @@
     "postcss": true,
     "minify": true,
     "compileWorklet": false,
-    "minified": false,
+    "minified": true,
     "uglifyFileName": false,
     "uploadWithSourceMap": true,
     "enhance": false,

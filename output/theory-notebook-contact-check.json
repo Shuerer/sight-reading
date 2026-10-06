@@ -1,0 +1,94 @@
+[
+  {
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "checks": {
+      "noHorizontalOverflow": true,
+      "floatingButtonBottomRightAtLeast44px": true,
+      "closeVisible": true,
+      "officialDisabled": true,
+      "personalIdVisibleAndCopyEnabled": true,
+      "explicitCopyMatchesConfiguredId": true,
+      "closeRemovesPanel": true
+    },
+    "pageOverflow": 0,
+    "fab": {
+      "x": 207.203125,
+      "y": 504.640625,
+      "width": 100,
+      "height": 48
+    },
+    "dialog": {
+      "x": 0,
+      "y": 211.75,
+      "width": 320,
+      "height": 356.25
+    },
+    "panelOverflow": 0,
+    "close": {
+      "x": 264.765625,
+      "y": 224.6875,
+      "width": 44,
+      "height": 44
+    },
+    "wxCalls": [
+      {
+        "method": "setClipboardData",
+        "data": "YSY-0310849"
+      },
+      {
+        "method": "showToast",
+        "title": "微信号已复制",
+        "icon": "success"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": {
+      "noHorizontalOverflow": true,
+      "floatingButtonBottomRightAtLeast44px": true,
+      "closeVisible": true,
+      "officialDisabled": true,
+      "personalIdVisibleAndCopyEnabled": true,
+      "explicitCopyMatchesConfiguredId": true,
+      "closeRemovesPanel": true
+    },
+    "pageOverflow": 0,
+    "fab": {
+      "x": 274.40625,
+      "y": 777.28125,
+      "width": 100,
+      "height": 48
+    },
+    "dialog": {
+      "x": 0,
+      "y": 436.8125,
+      "width": 390,
+      "height": 407.1875
+    },
+    "panelOverflow": 0,
+    "close": {
+      "x": 332.53125,
+      "y": 452.359375,
+      "width": 44,
+      "height": 44
+    },
+    "wxCalls": [
+      {
+        "method": "setClipboardData",
+        "data": "YSY-0310849"
+      },
+      {
+        "method": "showToast",
+        "title": "微信号已复制",
+        "icon": "success"
+      }
+    ]
+  }
+]

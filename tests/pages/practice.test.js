@@ -78,7 +78,8 @@ test('practice renders answer options from generic note arrays', () => {
   assert.match(practiceWxml, /wx:for="{{answerOptions}}"/);
   assert.match(practiceWxml, /data-option-index="{{index}}"/);
   assert.match(practiceWxml, /bindtap="chooseAnswer"/);
-  assert.match(practiceWxml, /{{note\.solfege}}/);
+  assert.match(practiceWxml, /{{note\.pitch}}/);
+  assert.doesNotMatch(practiceWxml, /{{note\.solfege}}/);
   assert.doesNotMatch(practiceWxml, /questionType|singleOptions|doubleOptions/);
   assert.doesNotMatch(practiceWxml, /五线谱题目区|staff-placeholder/);
   assert.match(practiceWxml, /<image[^>]*src="{{staffImage}}"/);

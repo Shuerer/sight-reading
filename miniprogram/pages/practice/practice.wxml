@@ -28,8 +28,9 @@
           wx:for-item="note"
           wx:key="id"
           class="answer-note"
-        >{{note.solfege}}</text>
+        >{{note.pitch}}</text>
       </view>
     </button>
   </view>
+  <view class="pitch-guide">注：Do大字组，do小字组，小字一组 do¹，以此类推</view>
 </view>

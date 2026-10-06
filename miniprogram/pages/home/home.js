@@ -11,5 +11,11 @@ Page({
     wx.navigateTo({
       url: routes.mistakes
     });
+  },
+
+  goToTheoryNotebook() {
+    wx.navigateTo({
+      url: routes.theoryNotebook
+    });
   }
 });

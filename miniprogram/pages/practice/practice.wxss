@@ -50,6 +50,14 @@
 /* Notes stay low-to-high in the model; stack them high-to-low on screen. */
 .answer-notes { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 10rpx; }
 .answer-note { display: block; }
+.pitch-guide {
+  align-self: flex-end;
+  max-width: 100%;
+  color: #8a633a;
+  font-size: 22rpx;
+  line-height: 1.6;
+  text-align: right;
+}
 @media (max-height: 660px) {
   .question-area { min-height: 300rpx; }
   .practice-page { gap: 22rpx; }

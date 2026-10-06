@@ -11,10 +11,45 @@
   min-height: 216vw;
   padding: 410rpx 44rpx 170rpx;
   box-sizing: border-box;
-  background-image: url('/assets/home/parchment-background.png');
+  background-image: url('/assets/home-release/parchment-background.png');
   background-position: center top;
   background-repeat: no-repeat;
   background-size: 100% 100%;
+}
+
+.home-quote {
+  position: absolute;
+  top: 50rpx;
+  left: 16rpx;
+  right: 16rpx;
+  height: 320rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #684022;
+  text-align: center;
+}
+
+.home-quote-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-quote-line {
+  position: relative;
+  top: 10rpx;
+  z-index: 1;
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-shadow: 0 2rpx 0 #fff9e8;
 }
 
 .home-grid {
@@ -59,7 +94,7 @@
   flex: 0 0 auto;
   color: #5a2b16;
   font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  font-size: 30rpx;
+  font-size: 36rpx;
   font-weight: 700;
   line-height: 1.35;
   white-space: nowrap;
@@ -77,9 +112,16 @@
   object-fit: contain;
 }
 
+.home-card.home-card--practice {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .home-card-art--practice {
+  /* 抵消原图左右透明留白，让乐谱边缘贴齐卡片内框。 */
+  width: 115.65%;
   margin-top: 24rpx;
-  transform: scale(1.06);
+  transform: translateX(2.97%);
 }
 
 .home-card-art--mistakes {
@@ -101,15 +143,7 @@
   margin-bottom: 6rpx;
 }
 
-.home-card-caption {
-  flex: 0 0 auto;
-  color: #5a2b16;
-  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  font-size: 22rpx;
-  font-weight: 700;
-  line-height: 1.35;
-  white-space: nowrap;
-}
+.home-card-title--nayin { text-align: center; }
 
 @media (max-width: 340px) {
   .home-shell {
@@ -125,10 +159,7 @@
   }
 
   .home-card-title {
-    font-size: 28rpx;
+    font-size: 34rpx;
   }
 
-  .home-card-caption {
-    font-size: 19rpx;
-  }
 }

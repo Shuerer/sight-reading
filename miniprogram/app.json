@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/home/home",
+    "pages/theory-notebook/index",
     "pages/chapters/chapters",
     "pages/practice/practice",
     "pages/summary/summary",
