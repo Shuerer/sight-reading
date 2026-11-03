@@ -4,9 +4,9 @@
 }
 
 .notebook-paper {
-  min-height: 800rpx;
+  position: relative;
   box-sizing: border-box;
-  padding: 48rpx 28rpx 64rpx;
+  padding: 56rpx 28rpx 36rpx;
   border: 2rpx solid #b28b52;
   border-radius: 28rpx;
   background: linear-gradient(155deg, #fffdf2, #fff2d1);
@@ -36,14 +36,6 @@
   background: #c29b59;
 }
 
-.notebook-cover {
-  display: block;
-  width: 360rpx;
-  max-width: 86%;
-  height: 360rpx;
-  margin: 0 auto 18rpx;
-}
-
 .notebook-status {
   color: #725335;
   font-size: 34rpx;
@@ -56,6 +48,47 @@
   font-size: 27rpx;
   line-height: 1.8;
 }
+
+.notebook-start { margin-top: 28rpx; padding: 22rpx; }
+.notebook-section { margin-top: 28rpx; padding: 28rpx 24rpx 10rpx; border: 1px solid #d5bd91; border-radius: 24rpx; background: #fff9ea; }
+.section-heading { font-size: 33rpx; font-weight: 600; color: #426d83; }
+.section-description { margin: 8rpx 0 18rpx; font-size: 24rpx; color: #8b775c; }
+.notebook-page-link { display: flex; width: 100%; align-items: center; gap: 16rpx; min-height: 48px; margin: 0; padding: 22rpx 0; border-radius: 0; border-top: 1px solid #e8ddc7; background: transparent; text-align: left; color: #583f2d; font-size: 27rpx; }
+.page-number { flex-shrink: 0; width: 40rpx; color: #a98242; font-size: 25rpx; }
+.page-name { flex: 1; }
+.page-audio { color: #426d83; }
+.page-arrow { color: #9d8d75; font-size: 36rpx; }
+
+.author-letter {
+  position: relative;
+  margin-top: 40rpx;
+  padding: 44rpx 32rpx 40rpx;
+  border: 1px solid #d5bd91;
+  border-top: 4rpx solid #577e89;
+  border-radius: 8rpx 8rpx 24rpx 24rpx;
+  background: #fffaf0;
+  box-shadow: 0 8rpx 20rpx #80572812;
+  color: #725335;
+  font-size: 32rpx;
+  line-height: 1.95;
+}
+
+.letter-title {
+  margin-bottom: 32rpx;
+  color: #426d83;
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  font-size: 42rpx;
+  letter-spacing: 6rpx;
+  text-align: center;
+}
+
+.letter-greeting { margin-bottom: 20rpx; }
+.letter-paragraph { margin-top: 24rpx; text-indent: 2em; }
+.letter-signature { margin-top: 36rpx; text-align: right; }
+.letter-contact { color: #426d83; text-align: right; letter-spacing: 2rpx; }
+.notebook-watermark { color: #a1a69b; font-size: 23rpx; font-weight: 400; letter-spacing: 2rpx; line-height: 1.4; pointer-events: none; }
+.notebook-watermark--corner { position: absolute; top: 18rpx; right: 26rpx; }
+.notebook-watermark--letter { margin-top: 28rpx; text-align: left; }
 
 .contact-fab {
   position: fixed;

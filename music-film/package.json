@@ -1,0 +1,23 @@
+{
+  "name": "music-theory-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把声音，写成光 — a Remotion short film about reading music",
+  "scripts": {
+    "studio": "remotion studio src/Root.tsx",
+    "render": "remotion render src/Root.tsx MusicTheoryFilm out/music-theory-film.mp4",
+    "check": "remotion compositions src/Root.tsx"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.535",
+    "@remotion/google-fonts": "4.0.535",
+    "@remotion/media-utils": "4.0.535",
+    "remotion": "4.0.535",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.8",
+    "typescript": "5.8.3"
+  }
+}

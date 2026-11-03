@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit.\nEdit this exact transparent flat music-paper PNG to correct its color and lighting gradient. Preserve its thin flat sheet silhouette, almost-square corners, fine texture, all existing delicate musical motifs and their exact positions, including the extra little staff-and-note phrases at the VERY BOTTOM EDGE. Keep true transparency outside the paper.\nCRITICAL COLOR/LIGHT CHANGE: there must be a clearly VISIBLE, broad, soft CENTER-LIGHT GRADIENT on the paper. A luminous warm cream-yellow oval glow through the middle (#FFF8DE), blending gradually across a wide area into warm pale butter-yellow (#FBE9B6), then deeper warm yellow near the outer portions (#F1D49A). This is a broad lighting gradient across the full sheet, NOT a narrow dark rim. The middle must be visibly brighter than the edges when viewed at phone size. A large vertical oval of brightness centered near x50%,y45%, spreading generously across the middle 65% of the sheet. Bright and warm, not washed-out white.\nRemove any GREEN, OLIVE, KHAKI, dirty mustard or gray undertone from paper and ornaments. Yellow with a warm creamy bias, NOT orange or peach. Change any greenish gold music ink into pale warm tan-gold, low-contrast fine-line decoration. Keep all music details including bottom-edge ornaments and their restrained scale intact.\nMaintain a THIN FLAT PAPER material: no raised/thick border, no orange toasted/burnt edge, no dark narrow vignette, no bubbly bread texture, no puffy outline, no rounded loaf corners, no curl/fold/bevel. Very fine subtle fibers. Natural slight edge irregularity only. Keep same portrait aspect and transparent margins.\nOnly edit paper color/gradient and ink tint. No floral frame, UI, cards, books, extra elements, text, watermark or base board.",
+  "source": "miniprogram/assets/home/parchment-cream-gradient-source.png",
+  "production": "miniprogram/assets/home-release/parchment-fine-music.png",
+  "basePalette": [
+    "#e2c595",
+    "#d5b17d",
+    "#cba66e"
+  ],
+  "preview": "output/home-responsive-390x756-safe34.png"
+}

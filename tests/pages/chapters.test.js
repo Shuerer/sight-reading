@@ -9,6 +9,10 @@ test('chapter selection starts practice directly with the persisted shared count
   let definition;
   global.Page = (page) => { definition = page; };
   global.wx = {
+    getEnterOptionsSync: () => ({ scene: 1001 }),
+    showShareMenu() {},
+    onCopyUrl() {},
+    offCopyUrl() {},
     getStorageSync: (key) => storage.has(key) ? storage.get(key) : '',
     setStorageSync: (key, value) => storage.set(key, value),
     navigateTo: ({ url }) => navigations.push(url)

@@ -1,0 +1,22 @@
+{
+  "rounded": {
+    "family": "Resource Han Rounded CN Medium",
+    "all_title_glyphs_present": true
+  },
+  "xiaolai": {
+    "family": "Xiaolai",
+    "all_title_glyphs_present": true
+  },
+  "wenkai": {
+    "family": "LXGW WenKai Medium",
+    "all_title_glyphs_present": true
+  },
+  "kuaile": {
+    "family": "ZCOOL KuaiLe",
+    "all_title_glyphs_present": true
+  },
+  "current": {
+    "family": "ZCOOL QingKe HuangYou",
+    "all_title_glyphs_present": true
+  }
+}

@@ -6,8 +6,7 @@
     "pages/practice/practice",
     "pages/summary/summary",
     "pages/mistakes/mistakes",
-    "pages/mistake-summary/mistake-summary",
-    "pages/nayin-lab/index"
+    "pages/mistake-summary/mistake-summary"
   ],
   "window": {
     "navigationBarTitleText": "无脑识谱",
@@ -16,5 +15,49 @@
     "backgroundColor": "#F3D699"
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "subPackages": [
+    {
+      "root": "notebook-notation",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "notebook-rhythm",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "notebook-rhythm-more",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "notebook-intervals",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "notebook-chords",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "notebook-accompaniment",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "notebook-keys",
+      "pages": [
+        "index"
+      ]
+    }
+  ]
 }

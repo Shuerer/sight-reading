@@ -1,0 +1,18 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: style-transfer / precise-object-edit.\nEdit this exact transparent music-paper background for the same app. The user says it looks like orange toasted bread. Change it into a THIN, FLAT, LIGHT YELLOW sheet of old music paper.\nCOLOR: clearly yellow undertone, warm light custard / primrose yellow (#FFF3B5, #F8ECA8, #F3E49B). NOT orange, apricot, peach, caramel or brown. NOT gray or nearly white. Keep it bright and pleasantly sunny. The center and edges must be close in brightness and hue, with only very gentle natural variation. REMOVE the dark orange/golden crust-like edge band and strong edge vignette. No baked/burnt rim.\nMATERIAL AND SILHOUETTE: fine, restrained paper fibers, smoother and thinner-looking than the source. Remove thick bubbly embossed texture. Flat sheet with almost square corners (tiny naturally irregular corners only), lightly uneven thin edges. No big rounded corners, puffiness, bevel, raised rim, curling, folded corner, thick outline, or strong inner shadow. Preserve the tall portrait ratio and small transparent margin. True transparency outside the sheet.\nMUSIC: preserve the existing delicate fine-line musical motifs throughout the sheet, same small scale and organically scattered placements. Adjust their ink to pale yellow-gold (#C9AE5A at low visual intensity), with no orange or dark brown. The ornaments remain quiet secondary decoration.\nADD ONLY this extra decoration: a few small thin five-line staff phrases and tiny music notes right ALONG THE VERY BOTTOM EDGE of the PAPER. Put three loosely spaced short fragments just inside the last 3–5 percent of the sheet's height, spanning the left, center and right lower edge, including the previously blank strip below the existing bottom music. A few isolated eighth notes can gently overlap/fade into the edge. Exactly five fine lines per staff. Light, faint and restrained, not a rigid border. These new bottom-edge notes must stay visible below UI cards later.\nNo UI, floral frame, text, labels, cards, books, other objects, background board, or watermark. Preserve the positions of existing ornaments and don't add any new focal point.",
+  "source": "miniprogram/assets/home/parchment-yellow-paper-source.png",
+  "productionAsset": "miniprogram/assets/home-release/parchment-fine-music.png",
+  "baseGradient": [
+    "#c8ae56 0%",
+    "#dac46e 36%",
+    "#d1b85f 68%",
+    "#b99d43 100%"
+  ],
+  "changes": [
+    "Thin flat yellow paper, no orange crust border",
+    "Added fine music at the very bottom edge",
+    "Matching darker yellow-gold base and navigation bar"
+  ],
+  "preview": "output/home-responsive-390x756-safe34.png"
+}

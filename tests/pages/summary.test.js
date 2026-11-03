@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const test = require('node:test');
 const { routes } = require('../../miniprogram/core/routes');
+const { savePracticeResult } = require('../../miniprogram/core/practice-result');
+const answerDetails = [{ questionId: 'test-question', number: 1, seconds: '1.250' }];
 
 function withPage(name, check) {
   const originalPage = global.Page;
@@ -14,6 +16,7 @@ function withPage(name, check) {
     reLaunch: ({ url }) => navigations.push({ method: 'reLaunch', url })
   };
   try {
+    savePracticeResult(answerDetails);
     delete require.cache[require.resolve(`../../miniprogram/pages/${name}/${name}`)];
     require(`../../miniprogram/pages/${name}/${name}`);
     const context = { ...page, data: { ...page.data }, setData(data) { Object.assign(this.data, data); } };
@@ -31,6 +34,8 @@ test('chapter summary retries with original parameters and routes every button',
     assert.equal(page.data.accuracy, 67);
     assert.equal(page.data.wrong, 1);
     assert.equal(page.data.time, 3);
+    assert.deepEqual(page.data.answerDetails, answerDetails);
+    assert.match(wxml, /include src="..\/..\/templates\/practice-details.wxml"/);
     page.retryPractice();
     page.goToMistakes();
     page.goToChapters();
@@ -78,7 +83,8 @@ test('chapter summary shows accuracy and speed independently in every chapter', 
 test('mistake summary routes continued practice through the refreshed notebook and returns home', () => {
   withPage('mistake-summary', (page, navigations, wxml) => {
     page.onLoad({ right: '2', cleared: '2', remaining: '0', time: '8' });
-    assert.deepEqual(page.data, { rightCount: 2, clearedCount: 2, remainingCount: 0, time: 8 });
+    assert.deepEqual(page.data, { rightCount: 2, clearedCount: 2, remainingCount: 0, time: 8, answerDetails });
+    assert.match(wxml, /include src="..\/..\/templates\/practice-details.wxml"/);
     page.continuePractice();
     page.goHome();
     assert.deepEqual(navigations, [

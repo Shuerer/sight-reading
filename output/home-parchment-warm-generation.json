@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: style-transfer.\nAsset type: transparent paper overlay for a mobile music-learning homepage.\nEdit the provided parchment image. Preserve the one-sheet transparent cutout, fine paper texture, irregular soft edges and small lower-right curled corner. Keep real transparent pixels outside the sheet.\nCHANGE THE COLORS: The user finds the current image too WHITE, GREY, PALE and DULL. Make it luminous, pleasantly warm and more colorful: rich light BUTTERCREAM / VANILLA YELLOW / warm golden cream (#FFF0BF center, #F8DE99 edges), with hints of sunny apricot. It must feel lit by warm morning sunlight. Warm and bright, clean and inviting, no gray beige, no nearly-white center, no desaturated gray, no muddy ochre, no dark brown vignette, no burnt or dirty edges.\nCHANGE THE MUSIC DECORATION: replace the two tiny neatly corner-aligned fragments with an ORGANIC ASYMMETRIC COLLAGE of musical manuscript fragments across the paper. The real UI cards will later cover most of the middle of this sheet, and that is intentional: the user WANTS fragments disappearing behind the cards and reappearing in gaps. Do NOT reserve a giant empty rectangle for the cards. Loosely scattered flowing five-line staff fragments at different slight angles and scales; a large sweeping treble clef along the left around upper-middle height (about 30-45% down), a diagonal note/staff fragment crossing the middle around 53-60% down, a partial oversized treble clef and drifting notes along the right around 60-75% down, and a smaller flowing music phrase near the lower edge around 88-93% down. A few solitary music notes in the upper area. Some fragments can extend beyond the paper edges and be naturally cropped. Use clearly visible but gentle warm caramel/copper ink, honey-gold linework, with only a few muted blue accents. Medium-light contrast, like a softly faded music manuscript, not barely visible gray watermarks. Different sizes, natural diagonals, relaxed spacing, no symmetry, no rigid border, no repetitive wallpaper pattern.\nOne single tall portrait parchment image, approximate ratio 1:2.16. Entire paper visible with small transparent margins. No UI cards, no buttons, no floral frame, no books or objects, no characters, no labels, no lettering, no numbers, no watermark. Keep paper as flat front-facing top-down overlay suitable for stretching behind a responsive layout.",
+  "source": "miniprogram/assets/home/parchment-warm-music-source.png",
+  "productionAsset": "miniprogram/assets/home-release/parchment-warm-music.png",
+  "export": {
+    "width": 432,
+    "height": 932,
+    "bytes": 268946,
+    "transparent": true
+  },
+  "preview": "output/home-responsive-390x756-safe34.png"
+}

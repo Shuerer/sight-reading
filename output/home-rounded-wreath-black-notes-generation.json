@@ -1,0 +1,15 @@
+{
+  "tool": "built-in image_gen",
+  "edits": [
+    {
+      "prompt": "Use case: precise-object-edit. Input image is the EDIT TARGET: transparent botanical sky frame from a warm vintage music-learning app. Change this OVAL frame into a wide ROUNDED RECTANGLE, about 2.4:1 aspect ratio matching original canvas proportions. Distinct long almost-straight horizontal top and bottom, short almost-straight vertical sides and softly rounded corners; NOT an oval, not a capsule. Keep handmade naturally organic outlines. Make the surrounding brown twigs much FINER and lighter, a single delicate warm tan twig with occasional slender offshoots, no thick rope, no braided bulky wood. Leaves are fresh tender SPRING GREEN with subtle natural veins, lively light apple green, no olive, khaki, brown, dried or wilted leaves. Keep leaf sizes small and arrangement sparse, airy, slightly irregular. Keep several tiny pale blush closed buds sparsely along twigs and the single small golden butterfly perched at lower right facing right. Interior is MUCH PALER softly translucent-looking pastel SKY BLUE (#e2f2fa) with very subtle gauzy white cloud wisps, low contrast, no saturated blue, large empty center for two lines of existing app text. Preserve delicate painted illustration style and warmth, avoid heavy realism or plastic look. Outer space genuinely transparent. Interior sky must be filled, not transparent. Frame fills canvas with small consistent transparent margins and has no protruding elements beyond canvas. Do not add any lettering, quote, words, UI cards, backgrounds, shadows or other objects. Only produce the illustrated rounded rectangular frame with pale sky center, fine branches, spring leaves, tiny buds and lower-right butterfly.",
+      "source": "miniprogram/assets/home/botanical-quote-frame-rounded-source.png",
+      "production": "miniprogram/assets/home-release/botanical-quote-frame-pink-buds.png"
+    },
+    {
+      "prompt": "Edit target: this transparent music illustration. Recolor ALL orange musical notes, stems, flags, the large treble clef and ALL sweeping staff lines to clean neutral black ink. Keep EXACT original composition, positions, line thickness and landscape aspect ratio 640:429. Preserve the cream music book and brown binding and three gold stars unchanged. No orange or brown on floating notation or staff lines. Keep full original staff endpoints, same margins, no resizing/rearranging of elements. Preserve TRUE transparent alpha in all empty spaces including between staff lines and inside clef; no opaque background, checkerboard, text or new objects. Only change notation colors to black.",
+      "source": "miniprogram/assets/home/practice-illustration-black-source.png",
+      "production": "miniprogram/assets/home-release/practice-illustration-clean.png"
+    }
+  ]
+}

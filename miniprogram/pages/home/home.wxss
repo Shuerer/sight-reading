@@ -1,28 +1,55 @@
+@import '../../assets/fonts/home-xiaolai.wxss';
+
+page {
+  background: #d5b17d;
+  font-family: 'HomeXiaolai';
+}
+
 .home-page {
-  min-height: 100vh;
+  height: 100vh;
   padding: 0;
   overflow-x: hidden;
-  background: #f4dca6;
+  background: radial-gradient(ellipse at 50% 42%, #e2c595 0%, #d5b17d 68%, #cba66e 100%);
 }
 
 .home-shell {
   position: relative;
-  width: 100vw;
-  min-height: 216vw;
-  padding: 410rpx 44rpx 170rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 3vh 44rpx calc(5vh + env(safe-area-inset-bottom));
   box-sizing: border-box;
-  background-image: url('/assets/home-release/parchment-background.png');
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+}
+
+.home-paper-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-parchment {
+  position: absolute;
+  top: -2%;
+  left: -3%;
+  display: block;
+  width: 106%;
+  height: 104%;
+  pointer-events: none;
 }
 
 .home-quote {
-  position: absolute;
-  top: 50rpx;
-  left: 16rpx;
-  right: 16rpx;
-  height: 320rpx;
+  position: relative;
+  flex: 0 0 auto;
+  width: min(718rpx, 53vh);
+  height: 22vh;
+  max-height: 320rpx;
+  margin-bottom: 3vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -42,10 +69,10 @@
 
 .home-quote-line {
   position: relative;
-  top: 10rpx;
+  top: 0.65vh;
   z-index: 1;
   font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
-  font-size: 38rpx;
+  font-size: min(38rpx, 2.65vh);
   font-weight: 600;
   line-height: 1.6;
   white-space: nowrap;
@@ -55,9 +82,12 @@
 .home-grid {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
   width: 100%;
 }
 
@@ -65,27 +95,25 @@
   position: relative;
   display: flex;
   min-width: 0;
-  width: calc(50% - 8rpx);
-  height: calc(64.74vw - 67rpx);
+  min-height: 0;
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
   overflow: hidden;
-  padding: 30rpx 16rpx 18rpx;
+  padding: 18rpx 8rpx 14rpx;
   border: 2rpx solid #ad7f46;
   border-radius: 28rpx;
   background: linear-gradient(180deg, rgba(255, 252, 244, 0.98), rgba(255, 245, 218, 0.97));
-  box-shadow: 0 11rpx 22rpx rgba(0, 0, 0, 0.24);
-  margin-bottom: 16rpx;
+  box-shadow: 0 6rpx 14rpx rgba(151, 100, 43, 0.18);
 }
 
-.home-card:active {
+.home-card:not(.home-card--disabled):active {
   transform: translateY(2rpx);
-  box-shadow: 0 7rpx 14rpx rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3rpx 8rpx rgba(151, 100, 43, 0.16);
 }
 
 .home-card--disabled {
-  box-shadow: 0 11rpx 22rpx rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6rpx 14rpx rgba(151, 100, 43, 0.14);
 }
 
 .home-card-title {
@@ -93,21 +121,17 @@
   z-index: 1;
   flex: 0 0 auto;
   color: #5a2b16;
-  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  font-size: 36rpx;
+  font-size: 44rpx;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.25;
   white-space: nowrap;
-}
-
-.home-card-title--bottom {
-  margin-top: -2rpx;
 }
 
 .home-card-art {
   display: block;
+  flex: 1 1 0;
   width: 100%;
-  height: 100%;
+  height: 0;
   min-height: 0;
   object-fit: contain;
 }
@@ -115,35 +139,63 @@
 .home-card.home-card--practice {
   padding-left: 0;
   padding-right: 0;
+  overflow: visible;
+}
+
+.home-practice-art-frame {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  align-self: flex-end;
+  width: calc(100% + 80rpx);
+  margin-top: 0;
+  overflow: hidden;
 }
 
 .home-card-art--practice {
-  /* 抵消原图左右透明留白，让乐谱边缘贴齐卡片内框。 */
-  width: 115.65%;
-  margin-top: 24rpx;
-  transform: translateX(2.97%);
+  /* 左侧五线谱伸出窗口，右侧裁切止于卡片内框。 */
+  position: absolute;
+  top: 0;
+  left: -16rpx;
+  width: calc(100% + 80rpx);
+  height: 100%;
 }
 
 .home-card-art--mistakes {
-  width: 82%;
-  margin-top: 18rpx;
+  width: 92%;
+  margin-top: 0;
+  transform: scale(0.94);
 }
 
 .home-card-art--journal {
-  width: 92%;
-  flex: 1 1 auto;
-  margin-top: 6rpx;
-  margin-bottom: -4rpx;
+  width: 106%;
+  margin-top: 20rpx;
 }
 
 .home-card-art--nayin {
-  width: 88%;
-  flex: 1 1 auto;
-  margin-top: 4rpx;
-  margin-bottom: 6rpx;
+  width: 100%;
+  margin-bottom: 4rpx;
+  transform: scale(0.94);
 }
 
-.home-card-title--nayin { text-align: center; }
+.home-card-title--top {
+  margin-top: 30rpx;
+}
+
+.home-card-title--bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.5em;
+  margin-bottom: 8rpx;
+  text-align: center;
+}
+
+@media (max-height: 600px) {
+  .home-card-art--practice {
+    left: -32rpx;
+  }
+}
 
 @media (max-width: 340px) {
   .home-shell {
@@ -152,14 +204,12 @@
   }
 
   .home-card {
-    width: calc(50% - 8rpx);
-    height: calc(64.74vw - 52rpx);
-    padding-left: 10rpx;
-    padding-right: 10rpx;
+    padding-left: 6rpx;
+    padding-right: 6rpx;
   }
 
   .home-card-title {
-    font-size: 34rpx;
+    font-size: 42rpx;
   }
 
 }

@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit.\nEdit this exact transparent warm parchment background. Preserve its warm luminous buttercream-to-apricot gradient, fine fibers, edges, transparency, and BOTH curled corners (top-left and bottom-right). Preserve the restrained thin lineweight and faint honey/caramel color of its music ornaments. Do NOT add bold symbols or large clefs.\nThe user says most existing music is hidden by real UI cards. Add MORE delicate small fine-line music decorations that will PEEK OUT in the exposed areas when UI is overlaid. This file remains only the background; do not draw the UI.\nOverlay placement to plan around: a wide oval quote will cover about x5-95%, y4-22%; four cards cover x6-49% and x51-94%, rows y28-58% and y60-90%. Thus exposed places needing decoration are the loose band between oval and cards (y23-28%), the narrow left/right edges, the slender gap around y59%, the center seam, and bottom y91-96%. Add several thin slanted staff-and-note fragments across the band y24-27%, with small individual notes scattered between them. Add thin fragments entering naturally from both left and right near y40%, y58% and y74%. Add two light curling staff phrases with small notes along the lower band y92-95%. A couple of small notes may peek through the middle column gap. These are approximate composition guides, not a border grid: keep decoration asymmetric, graceful, organically spaced, different lengths and slight angles. Allow phrases to continue behind imaginary cards, naturally occluded later.\nOverall around 10-12 short musical fragments across the sheet, with 3-5 small notes each on some fragments, and a few tiny isolated notes. Treble clefs only 4-6% of sheet width, hairline staff strokes, tiny hollow/outline heads or fine-stroke notes. Faint warm gold line art, just enough to see on close inspection, about the same subtle contrast as the current image. No dark/bold ink, no broad solid silhouettes, no blue or gray, no symmetric ornamental frame or regular pattern.\nOnly this single wide portrait paper cutout (same aspect ratio) on actual transparent background. No UI cards, floral frame, text, typography, objects or watermark. Keep the warm gradient exactly in the established style.",
+  "source": "miniprogram/assets/home/parchment-scattered-music-source.png",
+  "productionAsset": "miniprogram/assets/home-release/parchment-fine-music.png",
+  "paperPlacement": {
+    "width": "106%",
+    "left": "-3%",
+    "height": "104%",
+    "top": "-2%",
+    "clipToViewport": true
+  },
+  "preview": "output/home-responsive-390x756-safe34.png"
+}

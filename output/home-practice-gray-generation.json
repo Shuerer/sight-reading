@@ -1,0 +1,6 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Precise localized color edit. Image 1 is the ONLY target. Preserve its exact drawing. Recolor ONLY the large treble clef and five sweeping staff HAIRLINES to a light warm gray #96938D. The staff must remain VERY THIN delicate SINGLE strokes, no thick ribbons or doubled outlines. Original staff thickness at 640px wide is approximately 1–2px. Treble clef remains same shape and position but light gray. Keep exactly the original THREE floating BLACK notes with their original individual flags and stems: do not change count, do not add any beamed pair, do not redraw notes. Preserve the book, gold sparkles and their positions and dimensions exactly, no new lines or elements. Preserve original full 640:429 framing and original margins and exact geometry. True transparent background and spaces between lines. No filled background or checkerboard. Only a color adjustment to the staff and clef, with thin staff strokes maintained.",
+  "source": "miniprogram/assets/home/practice-illustration-gray-source.png",
+  "production": "miniprogram/assets/home-release/practice-illustration-clean.png"
+}

@@ -2,8 +2,9 @@ const { getChapters } = require('../../core/chapters');
 const { routes } = require('../../core/routes');
 const { getQuestionCountOptions } = require('../../core/rules');
 const { getPreferredCount, setPreferredCount } = require('../../core/practice-preferences');
+const { withSharing, allowPageNavigation } = require('../../core/page-sharing');
 
-Page({
+Page(withSharing({
   data: {
     chapters: [],
     countOptions: [],
@@ -28,10 +29,11 @@ Page({
   },
 
   chooseChapter(event) {
+    if (!allowPageNavigation()) return;
     const { chapterId } = event.currentTarget.dataset;
 
     wx.navigateTo({
       url: `${routes.practice}?chapterId=${chapterId}&count=${this.data.selectedCount}`
     });
   }
-});
+}, () => ({ title: '无脑识谱 · 快速识谱', path: routes.chapters, query: '' })));

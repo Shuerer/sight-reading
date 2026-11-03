@@ -3,8 +3,8 @@
   "packOptions": {
     "ignore": [
       {
-        "type": "folder",
-        "value": "assets/home"
+        "value": "assets/home",
+        "type": "folder"
       }
     ],
     "include": []
@@ -37,7 +37,7 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.7.6",
-  "appid": "wxa4325acfe2b87755",
+  "appid": "wx3942c6d53587bab0",
   "projectname": "无脑识谱",
   "miniprogramRoot": "miniprogram/",
   "condition": {},

@@ -1,0 +1,41 @@
+{
+  "tests": 74,
+  "passed": 74,
+  "failed": 0,
+  "counts": {
+    "js": 37,
+    "json": 18,
+    "wxml": 17,
+    "wxss": 20
+  },
+  "packageBytes": {
+    "main": 1548353,
+    "notebook-notation": 1667988,
+    "notebook-rhythm": 1690267,
+    "notebook-rhythm-more": 1042003,
+    "notebook-intervals": 1322552,
+    "notebook-chords": 1105803,
+    "notebook-accompaniment": 1035197,
+    "notebook-keys": 1630427
+  },
+  "totalBytes": 11042590,
+  "nativeCompiler": {
+    "wxmlExitCode": 0,
+    "wxssExitCode": 0,
+    "wxmlBytes": 97024,
+    "wxssBytes": 17050
+  },
+  "scope": "Local tests, syntax, native WXML/WXSS compiler, browser layout/audio/watermark checks, assets and raw package budgets. No upload or WeChat device validation.",
+  "browser": {
+    "status": "passed",
+    "homeLayouts": 6,
+    "practiceAndSummaryLayouts": 18,
+    "notebookLayouts": 12,
+    "watermarkPages": 28,
+    "decodedAudioFiles": 7
+  },
+  "independentFixReview": {
+    "status": "passed",
+    "targetedRegressionTests": 4
+  }
+}

@@ -1,0 +1,26 @@
+<view class="practice-details">
+  <view class="details-title">本轮答题明细</view>
+  <view class="details-hint">共 {{answerDetails.length}} 题 · 用时单位：秒</view>
+  <view class="details-frame">
+    <view class="details-table">
+      <view class="details-row details-header">
+        <view class="details-cell">练习题目</view>
+        <view class="details-cell">我的答案</view>
+        <view class="details-cell">正确答案</view>
+        <view class="details-cell">用时（秒）</view>
+      </view>
+      <view class="details-row" wx:for="{{answerDetails}}" wx:key="questionId">
+        <view class="details-cell details-question">
+          <text class="details-number">{{item.number}}</text>
+          <image class="details-staff" src="{{item.staffImage}}" mode="widthFix" aria-label="第 {{item.number}} 题五线谱" />
+        </view>
+        <view class="details-cell details-answer {{item.correct ? 'details-correct' : 'details-wrong'}}" aria-label="第 {{item.number}} 题，{{item.correct ? '答对' : '答错'}}">
+          <view class="details-notes"><text wx:for="{{item.selectedNotes}}" wx:for-item="note" wx:key="id">{{note.pitch}}</text></view>
+          <text class="details-verdict" aria-hidden="true">{{item.correct ? '✓' : '×'}}</text>
+        </view>
+        <view class="details-cell"><view class="details-notes"><text wx:for="{{item.correctNotes}}" wx:for-item="note" wx:key="id">{{note.pitch}}</text></view></view>
+        <view class="details-cell details-time">{{item.seconds}}</view>
+      </view>
+    </view>
+  </view>
+</view>

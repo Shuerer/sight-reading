@@ -1,0 +1,788 @@
+[
+  {
+    "width": 320,
+    "height": 480,
+    "safeBottom": 0,
+    "screenshot": "home-responsive-320x480-safe0.png",
+    "documentWidth": 320,
+    "documentHeight": 480,
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "imagesLoaded": true,
+    "paperReceivesPointer": "none",
+    "quoteLinesInsideFrame": true,
+    "quoteBounds": {
+      "x": 32.796875,
+      "y": 14.390625,
+      "width": 254.390625,
+      "height": 105.59375,
+      "right": 287.1875,
+      "bottom": 119.984375
+    },
+    "cards": [
+      {
+        "title": "快速识谱",
+        "bounds": {
+          "x": 13.640625,
+          "y": 134.375,
+          "width": 142.953125,
+          "height": 157.40625,
+          "right": 156.59375,
+          "bottom": 291.78125
+        },
+        "titleFits": true,
+        "artHeight": 106.578125,
+        "renderedArt": {
+          "x": -8.022271998834498,
+          "y": 178.234375,
+          "width": 158.997668997669,
+          "height": 106.578125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": true,
+        "staffStopsAtRightEdge": true,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "错题本",
+        "bounds": {
+          "x": 163.40625,
+          "y": 134.375,
+          "width": 142.953125,
+          "height": 157.40625,
+          "right": 306.359375,
+          "bottom": 291.78125
+        },
+        "titleFits": true,
+        "artHeight": 100.18345642089844,
+        "renderedArt": {
+          "x": 191.63092629306288,
+          "y": 181.4317169189453,
+          "width": 86.50378767266331,
+          "height": 100.18345642089844
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "乐理手札",
+        "bounds": {
+          "x": 13.640625,
+          "y": 298.59375,
+          "width": 142.953125,
+          "height": 157.40625,
+          "right": 156.59375,
+          "bottom": 456
+        },
+        "titleFits": true,
+        "artHeight": 85.03125,
+        "renderedArt": {
+          "x": 42.609375,
+          "y": 315.796875,
+          "width": 85.03125,
+          "height": 85.03125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "纳音开发中\n敬请期待",
+        "bounds": {
+          "x": 163.40625,
+          "y": 298.59375,
+          "width": 142.953125,
+          "height": 157.40625,
+          "right": 306.359375,
+          "bottom": 456
+        },
+        "titleFits": true,
+        "artHeight": 86.3477783203125,
+        "renderedArt": {
+          "x": 191.70892333984375,
+          "y": 310.02142333984375,
+          "width": 86.3477783203125,
+          "height": 86.3477783203125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "height": 480,
+    "safeBottom": 34,
+    "screenshot": "home-responsive-320x480-safe34.png",
+    "documentWidth": 320,
+    "documentHeight": 480,
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "imagesLoaded": true,
+    "paperReceivesPointer": "none",
+    "quoteLinesInsideFrame": true,
+    "quoteBounds": {
+      "x": 32.796875,
+      "y": 14.390625,
+      "width": 254.390625,
+      "height": 105.59375,
+      "right": 287.1875,
+      "bottom": 119.984375
+    },
+    "cards": [
+      {
+        "title": "快速识谱",
+        "bounds": {
+          "x": 13.640625,
+          "y": 134.375,
+          "width": 142.953125,
+          "height": 140.40625,
+          "right": 156.59375,
+          "bottom": 274.78125
+        },
+        "titleFits": true,
+        "artHeight": 89.578125,
+        "renderedArt": {
+          "x": 4.658380681818187,
+          "y": 178.234375,
+          "width": 133.63636363636363,
+          "height": 89.578125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": true,
+        "staffStopsAtRightEdge": true,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "错题本",
+        "bounds": {
+          "x": 163.40625,
+          "y": 134.375,
+          "width": 142.953125,
+          "height": 140.40625,
+          "right": 306.359375,
+          "bottom": 274.78125
+        },
+        "titleFits": true,
+        "artHeight": 84.20343017578125,
+        "renderedArt": {
+          "x": 198.52993360772192,
+          "y": 180.92172241210938,
+          "width": 72.70577304334525,
+          "height": 84.20343017578125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "乐理手札",
+        "bounds": {
+          "x": 13.640625,
+          "y": 281.59375,
+          "width": 142.953125,
+          "height": 140.40625,
+          "right": 156.59375,
+          "bottom": 422
+        },
+        "titleFits": true,
+        "artHeight": 68.03125,
+        "renderedArt": {
+          "x": 51.109375,
+          "y": 298.796875,
+          "width": 68.03125,
+          "height": 68.03125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "纳音开发中\n敬请期待",
+        "bounds": {
+          "x": 163.40625,
+          "y": 281.59375,
+          "width": 142.953125,
+          "height": 140.40625,
+          "right": 306.359375,
+          "bottom": 422
+        },
+        "titleFits": true,
+        "artHeight": 70.3677978515625,
+        "renderedArt": {
+          "x": 199.69891357421875,
+          "y": 292.51141357421875,
+          "width": 70.3677978515625,
+          "height": 70.3677978515625
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 17.92,
+        "hitTest": true,
+        "clearsSafeArea": true
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "height": 579,
+    "safeBottom": 0,
+    "screenshot": "home-responsive-375x579-safe0.png",
+    "documentWidth": 375,
+    "documentHeight": 579,
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "imagesLoaded": true,
+    "paperReceivesPointer": "none",
+    "quoteLinesInsideFrame": true,
+    "quoteBounds": {
+      "x": 34.0625,
+      "y": 17.359375,
+      "width": 306.859375,
+      "height": 127.375,
+      "right": 340.921875,
+      "bottom": 144.734375
+    },
+    "cards": [
+      {
+        "title": "快速识谱",
+        "bounds": {
+          "x": 22,
+          "y": 162.09375,
+          "width": 161.5,
+          "height": 189.984375,
+          "right": 183.5,
+          "bottom": 352.078125
+        },
+        "titleFits": true,
+        "artHeight": 129.484375,
+        "renderedArt": {
+          "x": -9.835081585081582,
+          "y": 214.59375,
+          "width": 193.17016317016316,
+          "height": 129.484375
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": true,
+        "staffStopsAtRightEdge": true,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "错题本",
+        "bounds": {
+          "x": 191.5,
+          "y": 162.09375,
+          "width": 161.5,
+          "height": 189.984375,
+          "right": 353,
+          "bottom": 352.078125
+        },
+        "titleFits": true,
+        "artHeight": 121.71531677246094,
+        "renderedArt": {
+          "x": 219.70222267855604,
+          "y": 218.47828674316406,
+          "width": 105.09555464288795,
+          "height": 121.71531677246094
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "乐理手札",
+        "bounds": {
+          "x": 22,
+          "y": 360.078125,
+          "width": 161.5,
+          "height": 189.984375,
+          "right": 183.5,
+          "bottom": 550.0625
+        },
+        "titleFits": true,
+        "artHeight": 102.984375,
+        "renderedArt": {
+          "x": 51.265625,
+          "y": 380.078125,
+          "width": 102.984375,
+          "height": 102.984375
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "纳音开发中\n敬请期待",
+        "bounds": {
+          "x": 191.5,
+          "y": 360.078125,
+          "width": 161.5,
+          "height": 189.984375,
+          "right": 353,
+          "bottom": 550.0625
+        },
+        "titleFits": true,
+        "artHeight": 104.3253173828125,
+        "renderedArt": {
+          "x": 220.08734893798828,
+          "y": 373.40765380859375,
+          "width": 104.3253173828125,
+          "height": 104.3253173828125
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22,
+        "hitTest": true,
+        "clearsSafeArea": true
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 579,
+    "safeBottom": 34,
+    "screenshot": "home-responsive-390x579-safe34.png",
+    "documentWidth": 390,
+    "documentHeight": 579,
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "imagesLoaded": true,
+    "paperReceivesPointer": "none",
+    "quoteLinesInsideFrame": true,
+    "quoteBounds": {
+      "x": 41.5625,
+      "y": 17.359375,
+      "width": 306.859375,
+      "height": 127.375,
+      "right": 348.421875,
+      "bottom": 144.734375
+    },
+    "cards": [
+      {
+        "title": "快速识谱",
+        "bounds": {
+          "x": 22.875,
+          "y": 162.09375,
+          "width": 167.96875,
+          "height": 172.828125,
+          "right": 190.84375,
+          "bottom": 334.921875
+        },
+        "titleFits": true,
+        "artHeight": 110.015625,
+        "renderedArt": {
+          "x": 8.171437937062933,
+          "y": 216.640625,
+          "width": 164.12587412587413,
+          "height": 110.015625
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": true,
+        "staffStopsAtRightEdge": true,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "错题本",
+        "bounds": {
+          "x": 199.15625,
+          "y": 162.09375,
+          "width": 167.96875,
+          "height": 172.828125,
+          "right": 367.125,
+          "bottom": 334.921875
+        },
+        "titleFits": true,
+        "artHeight": 103.4146728515625,
+        "renderedArt": {
+          "x": 238.49372045677828,
+          "y": 219.94110107421875,
+          "width": 89.29379382765437,
+          "height": 103.4146728515625
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "乐理手札",
+        "bounds": {
+          "x": 22.875,
+          "y": 343.234375,
+          "width": 167.96875,
+          "height": 172.828125,
+          "right": 190.84375,
+          "bottom": 516.0625
+        },
+        "titleFits": true,
+        "artHeight": 82.46875,
+        "renderedArt": {
+          "x": 65.6328125,
+          "y": 363.984375,
+          "width": 82.46875,
+          "height": 82.46875
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "纳音开发中\n敬请期待",
+        "bounds": {
+          "x": 199.15625,
+          "y": 343.234375,
+          "width": 167.96875,
+          "height": 172.828125,
+          "right": 367.125,
+          "bottom": 516.0625
+        },
+        "titleFits": true,
+        "artHeight": 85.3343505859375,
+        "renderedArt": {
+          "x": 240.47345733642578,
+          "y": 356.31719970703125,
+          "width": 85.3343505859375,
+          "height": 85.3343505859375
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 756,
+    "safeBottom": 34,
+    "screenshot": "home-responsive-390x756-safe34.png",
+    "documentWidth": 390,
+    "documentHeight": 756,
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "imagesLoaded": true,
+    "paperReceivesPointer": "none",
+    "quoteLinesInsideFrame": true,
+    "quoteBounds": {
+      "x": 8.328125,
+      "y": 22.671875,
+      "width": 373.359375,
+      "height": 166.3125,
+      "right": 381.6875,
+      "bottom": 188.984375
+    },
+    "cards": [
+      {
+        "title": "快速识谱",
+        "bounds": {
+          "x": 22.875,
+          "y": 211.65625,
+          "width": 167.96875,
+          "height": 232.109375,
+          "right": 190.84375,
+          "bottom": 443.765625
+        },
+        "titleFits": true,
+        "artHeight": 169.296875,
+        "renderedArt": {
+          "x": -26.03125,
+          "y": 267.3452880859375,
+          "width": 249.15625,
+          "height": 167.01254882812498
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": true,
+        "staffStopsAtRightEdge": true,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "错题本",
+        "bounds": {
+          "x": 199.15625,
+          "y": 211.65625,
+          "width": 167.96875,
+          "height": 232.109375,
+          "right": 367.125,
+          "bottom": 443.765625
+        },
+        "titleFits": true,
+        "artHeight": 159.1390380859375,
+        "renderedArt": {
+          "x": 214.97593688964844,
+          "y": 271.907351152287,
+          "width": 136.32936096191406,
+          "height": 157.88842269542604
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "乐理手札",
+        "bounds": {
+          "x": 22.875,
+          "y": 452.078125,
+          "width": 167.96875,
+          "height": 232.125,
+          "right": 190.84375,
+          "bottom": 684.203125
+        },
+        "titleFits": true,
+        "artHeight": 141.765625,
+        "renderedArt": {
+          "x": 35.984375,
+          "y": 472.828125,
+          "width": 141.765625,
+          "height": 141.765625
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "纳音开发中\n敬请期待",
+        "bounds": {
+          "x": 199.15625,
+          "y": 452.078125,
+          "width": 167.96875,
+          "height": 232.125,
+          "right": 367.125,
+          "bottom": 684.203125
+        },
+        "titleFits": true,
+        "artHeight": 141.07345581054688,
+        "renderedArt": {
+          "x": 212.6039047241211,
+          "y": 466.9398498535156,
+          "width": 141.07345581054688,
+          "height": 141.07345581054688
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 22.88,
+        "hitTest": true,
+        "clearsSafeArea": true
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 844,
+    "safeBottom": 34,
+    "screenshot": "home-responsive-430x844-safe34.png",
+    "documentWidth": 430,
+    "documentHeight": 844,
+    "horizontalOverflow": false,
+    "verticalOverflow": false,
+    "imagesLoaded": true,
+    "paperReceivesPointer": "none",
+    "quoteLinesInsideFrame": true,
+    "quoteBounds": {
+      "x": 9.1875,
+      "y": 25.3125,
+      "width": 411.640625,
+      "height": 183.453125,
+      "right": 420.828125,
+      "bottom": 208.765625
+    },
+    "cards": [
+      {
+        "title": "快速识谱",
+        "bounds": {
+          "x": 25.21875,
+          "y": 234.078125,
+          "width": 185.1875,
+          "height": 262.28125,
+          "right": 210.40625,
+          "bottom": 496.359375
+        },
+        "titleFits": true,
+        "artHeight": 193.234375,
+        "renderedArt": {
+          "x": -28.8125,
+          "y": 298.5900146484375,
+          "width": 274.90625,
+          "height": 184.27309570312502
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": true,
+        "staffStopsAtRightEdge": true,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 25.2267,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "错题本",
+        "bounds": {
+          "x": 219.578125,
+          "y": 234.078125,
+          "width": 185.203125,
+          "height": 262.28125,
+          "right": 404.78125,
+          "bottom": 496.359375
+        },
+        "titleFits": true,
+        "artHeight": 181.64031982421875,
+        "renderedArt": {
+          "x": 236.92828369140625,
+          "y": 303.57493669376817,
+          "width": 150.5028076171875,
+          "height": 174.30325161246367
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 25.2267,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "乐理手札",
+        "bounds": {
+          "x": 25.21875,
+          "y": 505.53125,
+          "width": 185.1875,
+          "height": 262.28125,
+          "right": 210.40625,
+          "bottom": 767.8125
+        },
+        "titleFits": true,
+        "artHeight": 162.859375,
+        "renderedArt": {
+          "x": 36.3828125,
+          "y": 528.296875,
+          "width": 162.859375,
+          "height": 162.859375
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 25.2267,
+        "hitTest": true,
+        "clearsSafeArea": true
+      },
+      {
+        "title": "纳音开发中\n敬请期待",
+        "bounds": {
+          "x": 219.578125,
+          "y": 505.53125,
+          "width": 185.203125,
+          "height": 262.28125,
+          "right": 404.78125,
+          "bottom": 767.8125
+        },
+        "titleFits": true,
+        "artHeight": 161.7093505859375,
+        "renderedArt": {
+          "x": 231.32501220703125,
+          "y": 522.0046997070312,
+          "width": 161.7093505859375,
+          "height": 161.7093505859375
+        },
+        "subjectFits": true,
+        "staffCrossesLeft": null,
+        "staffStopsAtRightEdge": null,
+        "artFitsVertically": true,
+        "titleOverlapsArt": false,
+        "titleFontSize": 25.2267,
+        "hitTest": true,
+        "clearsSafeArea": true
+      }
+    ]
+  }
+]

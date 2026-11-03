@@ -2,8 +2,9 @@ const { routes } = require('../../core/routes');
 const { getMistakes } = require('../../core/mistake-store');
 const { QUESTION_COUNT_OPTIONS } = require('../../core/rules');
 const { getPreferredCount, setPreferredCount } = require('../../core/practice-preferences');
+const { withPracticeSharing } = require('../../core/page-sharing');
 
-Page({
+Page(withPracticeSharing({
   data: {
     mistakes: [],
     countOptions: [],
@@ -34,4 +35,4 @@ Page({
       url: `${routes.practice}?mode=mistakes&count=${this.data.selectedCount}`
     });
   }
-});
+}));

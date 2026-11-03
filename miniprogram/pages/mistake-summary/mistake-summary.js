@@ -1,15 +1,19 @@
 const { routes } = require('../../core/routes');
+const { getPracticeResult } = require('../../core/practice-result');
+const { withPracticeSharing } = require('../../core/page-sharing');
 
-Page({
+Page(withPracticeSharing({
   data: {
     rightCount: 0,
     clearedCount: 0,
     remainingCount: 0,
     time: 0,
+    answerDetails: []
   },
 
   onLoad(query) {
     this.setData({
+      answerDetails: getPracticeResult(),
       rightCount: Number(query.right),
       clearedCount: Number(query.cleared),
       remainingCount: Number(query.remaining),
@@ -26,4 +30,4 @@ Page({
       url: routes.home
     });
   }
-});
+}));

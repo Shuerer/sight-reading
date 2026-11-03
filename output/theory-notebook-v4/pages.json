@@ -8,7 +8,7 @@
   },
   {
     "page": 2,
-    "title": "键盘地图：定位组别",
+    "title": "键盘地图：认识音组",
     "file": "png/02.png",
     "width": 900,
     "height": 1440
@@ -22,21 +22,21 @@
   },
   {
     "page": 4,
-    "title": "音组与五线谱",
+    "title": "音组与五线谱（一）",
     "file": "png/04.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 5,
-    "title": "音组与五线谱",
+    "title": "音组与五线谱（二）",
     "file": "png/05.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 6,
-    "title": "认识升降号",
+    "title": "认识升号、降号与还原号",
     "file": "png/06.png",
     "width": 900,
     "height": 1440
@@ -50,21 +50,21 @@
   },
   {
     "page": 8,
-    "title": "时值：什么时候松开琴键？",
+    "title": "音符与休止符：各占几拍？",
     "file": "png/08.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 9,
-    "title": "节拍：同一个键，弹出律动",
+    "title": "认识拍号：每小节怎么数？",
     "file": "png/09.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 10,
-    "title": "强弱练习：每种弹三小节",
+    "title": "节拍强弱：四种拍号练习",
     "file": "png/10.png",
     "width": 900,
     "height": 1440
@@ -78,7 +78,7 @@
   },
   {
     "page": 12,
-    "title": "节奏变化：手指何时再落下？",
+    "title": "附点、延音线与三连音",
     "file": "png/12.png",
     "width": 900,
     "height": 1440
@@ -92,7 +92,7 @@
   },
   {
     "page": 14,
-    "title": "音程：在琴键上量距离",
+    "title": "认识音程：先数度数，再数半音",
     "file": "png/14.png",
     "width": 900,
     "height": 1440
@@ -113,7 +113,7 @@
   },
   {
     "page": 17,
-    "title": "和弦：先认识它的构成",
+    "title": "三和弦：认识根音、三音、五音",
     "file": "png/17.png",
     "width": 900,
     "height": 1440
@@ -127,57 +127,71 @@
   },
   {
     "page": 19,
-    "title": "改一个音，听清色彩从哪里变",
+    "title": "和弦色彩与 C 大调三和弦",
     "file": "png/19.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 20,
-    "title": "和弦功能：听懂音乐的方向",
+    "title": "和弦分组与基础接法",
     "file": "png/20.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 21,
-    "title": "常用进行与低音连接",
+    "title": "和弦作用与常用走向",
     "file": "png/21.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 22,
-    "title": "伴奏型：左手怎么落键？",
+    "title": "和弦进行、转位与低音连接",
     "file": "png/22.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 23,
-    "title": "调与调号：先认大调",
+    "title": "左手伴奏：三种常用弹法",
     "file": "png/23.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 24,
-    "title": "调号与临时记号：先看位置",
+    "title": "调与调号：先认大调",
     "file": "png/24.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 25,
-    "title": "临时记号：管到哪里？",
+    "title": "升号调：跟着谱例认大调",
     "file": "png/25.png",
     "width": 900,
     "height": 1440
   },
   {
     "page": 26,
-    "title": "升号调：自己判断一次",
+    "title": "降号调：跟着谱例认大调",
     "file": "png/26.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 27,
+    "title": "调号与临时记号：位置与用法",
+    "file": "png/27.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 28,
+    "title": "临时记号：管到哪里？",
+    "file": "png/28.png",
     "width": 900,
     "height": 1440
   }

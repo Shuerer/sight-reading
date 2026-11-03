@@ -52,6 +52,9 @@ class Page:
         self.line(76,1349,824,1349,LINE,1.4)
         self.text(78,1371,'有问题？欢迎问我！  18694059181',21,MUTED)
         self.text(736,1365,f'{len(pages):02}',32,GOLD)
+        # Quiet credits in the header corner and footer whitespace, outside the lesson.
+        self.text(644,43,'by 树尔耳',24,'#A1A69B',180,'right')
+        self.text(546,1371,'by 树尔耳',21,'#A1A69B',155,'right')
     def rect(self,x,y,w,h,fill,stroke=None,sw=1):
         self.elements.append(dict(t='rect',x=x,y=y,w=w,h=h,fill=fill,stroke=stroke,sw=sw))
     def ellipse(self,x,y,w,h,fill,stroke=None,sw=1):
@@ -200,6 +203,7 @@ def audio_button(p,example,x,y):
     p.elements[-1]['audio']=example['filename']
     p.elements[-1]['audio_name']=example['name']
     p.elements[-1]['attachment_position']=[x+6,y+11]
+    p.elements[-1]['button_rect']=[x,y,205,46]
 
 def pitch_name(midi):
     letter=['C','','D','','E','F','','G','','A','','B'][midi%12]
@@ -342,17 +346,21 @@ def key_signature_lesson():
     p.para(80,1260,'以上口诀先找大调，相同调号也可能对应关系小调。\n如无升降号也可能是 A 小调，要结合旋律、和声判断。',23,744,MUTED,lh=34)
 
 
-def lesson_score(p,y,midis,labels,sharps=0,accidentals=None,tie=None):
+def lesson_score(p,y,midis,labels,sharps=0,accidentals=None,tie=None,flats=0,octave_dots=()):
     """Two complete 4/4 bars; pitches describe written natural-note positions."""
     space=18
     staff(p,98,y,726,'treble',space)
     # Standard treble key-signature positions: F5, C5, G5.
     for i,step in enumerate([0,1.5,-.5][:sharps]):
         symbol(p,0xE262,164+i*23,y+step*space,space,BLUE)
-    meter_x=164+sharps*23+(10 if sharps else 0)
+    # Standard treble flat-signature positions: B4, E5, A4.
+    for i,step in enumerate([2,.5,2.5][:flats]):
+        symbol(p,0xE260,164+i*23,y+step*space,space,BLUE)
+    signature_count=sharps+flats
+    meter_x=164+signature_count*23+(10 if signature_count else 0)
     symbol(p,0xE084,meter_x,y+space,space)
     symbol(p,0xE084,meter_x,y+3*space,space)
-    left=280 if sharps else 210
+    left=280 if signature_count else 210
     beat_width=(824-left)/8
     xs=[left+(i+.5)*beat_width for i in range(8)]
     ys=[]
@@ -362,6 +370,8 @@ def lesson_score(p,y,midis,labels,sharps=0,accidentals=None,tie=None):
         if accidentals and i in accidentals:
             symbol(p,{'sharp':0xE262,'flat':0xE260,'natural':0xE261}[accidentals[i]],x-31,yy,space,BLUE)
         p.text(x-34,y+111,label,19,BLUE,68,'center')
+        if i in octave_dots:
+            p.ellipse(x-2.3,y+105,4.6,4.6,BLUE)
     for x in [left+beat_width*4,824]:p.line(x,y,x,y+4*space,INK,1.5)
     p.line(819,y,819,y+4*space,INK,1)
     if tie:
@@ -371,8 +381,8 @@ def lesson_score(p,y,midis,labels,sharps=0,accidentals=None,tie=None):
         p.poly([(x1+(x2-x1)*t/20,baseline+12*math.sin(math.pi*t/20)) for t in range(21)],None,BLUE,2.4)
 
 
-def key_signature_practice():
-    p=Page('调号与临时记号：先看位置','05  /  从符号到真实谱面','同样是升降号，写在哪里，决定它怎样起作用。')
+def accidental_practice():
+    p=Page('调号与临时记号：位置与用法','05  /  从符号到真实谱面','同样是升降号，写在哪里，决定它怎样起作用。')
     p.heading(258,'① 在同一行谱上找一找')
     p.text(140,332,'调号',28,BLUE)
     p.text(321,332,'临时还原号',28,BLUE)
@@ -407,7 +417,8 @@ def key_signature_practice():
 
     p.heading(613,'② 同名但不同八度，不跟着改变')
     lesson_score(p,707,[65,77,65,77,65,77,65,77],
-                 ['升 fa','高 fa','升 fa','高 fa','fa','高 fa','fa','高 fa'],accidentals={0:'sharp'})
+                 ['升 fa','fa','升 fa','fa','fa','fa','fa','fa'],
+                 accidentals={0:'sharp'},octave_dots=(1,3,5,7))
     p.para(80,870,'这一小节只有较低的 fa 被升高，高一个八度的 fa 不受影响。\n下一小节，较低的 fa 也恢复；调号的升降才跨八度通用。',25,744,lh=36)
 
     p.heading(978,'③ 跨小节延音，连住的音不变音高')
@@ -415,7 +426,9 @@ def key_signature_practice():
                  accidentals={3:'sharp',5:'natural'},tie=(3,4))
     p.para(80,1240,'第四拍的升 fa 延续到下一小节第一拍，不重弹、不变音高。\n连线结束后，本例写还原号，明确后面的音弹 fa。',25,744,lh=36)
 
-    p=Page('升号调：自己判断一次','05  /  两个真实谱例 · D 大调与 A 大调','先按大调判断；这里的 do、re、mi 都用固定唱名。')
+
+def key_signature_practice():
+    p=Page('升号调：跟着谱例认大调','05  /  两个真实谱例 · D 大调与 A 大调','先按大调判断；这里的 do、re、mi 都用固定唱名。')
     for top,number,sharps,midis,labels,steps,summary in [
         (266,'一',2,[62,64,65,67,69,71,72,74],
          ['re','mi','升 fa','sol','la','si','升 do','re'],
@@ -437,10 +450,32 @@ def key_signature_practice():
         p.text(94,top+448,summary,23,BLUE)
     p.text(80,1315,'同一调号也可能用于关系小调；此页先练大调的判断方法。',21,MUTED)
 
+    p=Page('降号调：跟着谱例认大调','05  /  两个真实谱例 · 降 B 大调与降 E 大调','先按大调判断；这里的 do、re、mi 都用固定唱名。')
+    for top,number,flats,midis,labels,steps,summary in [
+        (266,'一',2,[71,72,74,76,77,79,81,83],
+         ['降 si','do','re','降 mi','fa','sol','la','降 si'],
+         ['① 从左到右，两个降号：降 si、降 mi。',
+          '② 倒数第二个是降 si，它就是大调的主音。',
+          '③ 降 si 的音名是 B♭，所以这是降 B 大调的调号。'],
+         '实际弹谱：这一段的 si、mi 都要降，其他音照常弹。'),
+        (796,'二',3,[64,65,67,69,71,72,74,76],
+         ['降 mi','fa','sol','降 la','降 si','do','re','降 mi'],
+         ['① 从左到右，三个降号：降 si、降 mi、降 la。',
+          '② 倒数第二个是降 mi，它就是大调的主音。',
+          '③ 降 mi 的音名是 E♭，所以这是降 E 大调的调号。'],
+         '实际弹谱：这一段的 si、mi、la 都要降。')]:
+        p.heading(top,f'例{number}  问：这是什么大调的调号？')
+        lesson_score(p,top+99,midis,labels,flats=flats)
+        p.text(80,top+251,'答：按三个步骤来判断。',27,BLUE)
+        for i,line in enumerate(steps):p.text(80,top+299+i*39,line,25)
+        p.rect(78,top+432,744,54,YELLOW if flats==2 else MINT)
+        p.text(94,top+448,summary,23,BLUE)
+    p.text(80,1315,'仅一个降号时是 F 大调；同调号也可能用于关系小调。',21,MUTED)
+
 
 def chord_roles_and_routes(p):
-    p.text(80,442,'七个和弦的作用',28,BLUE)
-    table(p,488,['和弦','级数','常见作用','色彩倾向','优先练习去向'],[
+    p.text(80,262,'七个和弦的作用',32,BLUE)
+    table(p,308,['和弦','级数','常见作用','色彩倾向','优先练习去向'],[
         ['C','I','主功能\n出发、落稳','明亮、安定','F、Dm、G\nAm、Em'],
         ['Dm','ii','下属／属前功能\n准备走向属','柔和、有推进感','G、Bdim'],
         ['Em','iii','主功能延伸\n连接其他和弦','含蓄、较暗','Am'],
@@ -448,7 +483,7 @@ def chord_roles_and_routes(p):
         ['G','V','属功能\n引向主和弦','明亮、期待回应','C、Am'],
         ['Am','vi','主功能延伸\n承接属后继续展开','柔和、较暗','Dm、F、G'],
         ['Bdim','vii°','属功能\n引向主和弦','紧张、不稳定','C'],
-    ],[76,76,204,174,214],50,21)
+    ],[76,76,204,174,214],68,21)
     p.scribble(80,939,width('常用走向',30)+10,MINT,10)
     p.text(80,908,'常用走向',30)
     p.text(80,959,'① 下属推向属',25,BLUE)
@@ -469,39 +504,50 @@ def chord_roles_and_routes(p):
 
 def accompaniment_workshop():
     """Practical triad lessons distilled from the supplied reference screenshots."""
-    p=Page('和弦功能：听懂音乐的方向','04  /  即兴伴奏 · 分组与接法','')
+    p=Page('和弦分组与基础接法','04  /  即兴伴奏 · 分组与接法','')
     p.scribble(80,233,width('和弦分组',32)+10,MINT,9)
     p.text(80,200,'和弦分组',32,BLUE)
-    key_x,key_y,key_w,key_h=80,259,34,102
+    key_x,key_y,key_w,key_h=205,253,70,128
     for i in range(7):
         p.rect(key_x+i*key_w,key_y,key_w,key_h,'#FFFDF6','#879291',1.2)
     for boundary in [1,2,4,5,6]:
-        p.rect(key_x+boundary*key_w-9,key_y,18,51,INK)
+        p.rect(key_x+boundary*key_w-19,key_y,38,68,INK)
     for i,(note_name,roman) in enumerate(zip(['C','D','E','F','G','A','B'],['I','II','III','IV','V','VI','VII'])):
         x=key_x+i*key_w
-        p.text(x,315,note_name,18,INK,key_w,'center')
-        p.text(x,337,roman,16,BLUE,key_w,'center')
-        p.text(x,371,['一级','二级','三级','四级','五级','六级','七级'][i],16,BLUE,key_w,'center')
+        p.text(x,325,note_name,24,INK,key_w,'center')
+        p.text(x,354,roman,22,BLUE,key_w,'center')
+        p.text(x,393,['一级','二级','三级','四级','五级','六级','七级'][i],22,BLUE,key_w,'center')
 
     # The user's three-group mnemonic, not a universal harmonic-function model.
     labels=['核心和弦','大臣一','大臣二']
-    for label,y in zip(labels,[298,346,393]):
-        p.text(333,y,label,18,BLUE)
-    for i,(group,chords,fill) in enumerate([
-        ('主和弦组',['C（一级）','Am（六级）','Em（三级）'],YELLOW),
-        ('下属和弦组',['F（四级）','Dm（二级）','Am（六级）'],MINT),
-        ('属和弦组',['G（五级）','Em（三级）','Bdim（七级）'],LAV)]):
-        x=418+i*136
-        p.rect(x,259,128,64,fill)
-        p.text(x,267,group,20,BLUE,128,'center')
-        p.text(x,297,chords[0],21,INK,128,'center')
-        for y,ch in zip([338,385],chords[1:]):
-            p.rect(x,y,128,34,fill)
-            p.text(x,y+7,ch,20,INK,128,'center')
+    for label,y in zip(labels,[512,569,615]):
+        p.text(94,y,label,22,BLUE)
+    for i,(group,core,role,chords,fill) in enumerate([
+        ('主功能组','C','一级主和弦',['Am（六级）','Em（三级）'],YELLOW),
+        ('下属功能组','F','四级下属和弦',['Dm（二级）','Am（六级）'],MINT),
+        ('属功能组','G','五级属和弦',['Em（三级）','Bdim（七级）'],LAV)]):
+        x=206+i*207
+        p.rect(x,445,194,34,fill)
+        p.text(x,450,group,24,BLUE,194,'center')
+        p.rect(x,489,194,64,fill)
+        p.text(x,491,core,24,INK,194,'center')
+        p.text(x,524,role,22,INK,194,'center')
+        for y,ch in zip([561,607],chords):
+            p.rect(x,y,194,38,fill)
+            p.text(x,y+8,ch,22,INK,194,'center')
 
+    p.text(80,670,'基础规则 · 本组练习的接法约定',30,BLUE)
+    for y,title,body,fill,height in [
+        (724,'规则一','主、下属、属和弦中，要么找平级，要么找大臣。',YELLOW,132),
+        (880,'规则二','大臣之间，大臣二只能找大臣一，\n大臣一只能找大臣一。',MINT,158),
+        (1060,'规则三','大臣中，只有大臣一能找三个核心和弦\n（主、下属、属和弦）。',LAV,158)]:
+        p.box(y,title,body,fill,h=height)
+    p.para(80,1240,'以上三条用于本组练习，不是所有和弦进行的通用限制。\n下一页的常用走向按实际和声用法理解。',23,744,MUTED,lh=34)
+
+    p=Page('和弦作用与常用走向','04  /  即兴伴奏 · 从作用到连接','先看作用，再把和弦连起来试弹。')
     chord_roles_and_routes(p)
 
-    p=Page('常用进行与低音连接','04  /  即兴伴奏 · 从背顺序到会连接','')
+    p=Page('和弦进行、转位与低音连接','04  /  即兴伴奏 · 从背顺序到会连接','')
     p.text(80,193,'以下以 C 大调为例，数字表示和弦级数，不是单个音。',24,MUTED)
     p.text(80,231,'1＝C，2＝Dm，3＝Em，4＝F，5＝G，6＝Am，7＝Bdim。',24,BLUE)
     p.heading(288,'① 两条常用模板')
@@ -523,6 +569,77 @@ def accompaniment_workshop():
         [280,135,103,226],56,23,header_size=24)
     p.text(80,1250,'同理，C/G 是 C 和弦，以 sol（G）为最低音。',24,BLUE)
     p.para(80,1290,'表中只是排列例子，跨到下组同名音时向右找；双手合起来判断最低音。\n低音线只是候选，仍要与旋律一起试弹。',20,744,MUTED,lh=26)
+
+
+def accompaniment_patterns():
+    """Compare three textures using exactly the same voicing in each column."""
+    p=Page('左手伴奏：三种常用弹法','04  /  先把左手练稳','高音谱号、4/4 拍；三行按相同小节上下对照。')
+    voicings=[
+        ('C · 原位',(60,64,67),YELLOW),
+        ('C/G · 第二转位',(67,72,76),MINT),
+        ('C（省略三音）',(60,67,72),LAV)]
+    space=16
+    left,right=212,824
+    bar_width=(right-left)/3
+    beat_width=bar_width/4
+
+    def draw_event(x,sy,midis,duration):
+        # Natural pitches, one shared stem; half notes are hollow, quarters solid.
+        steps={0:0,2:1,4:2,5:3,7:4,9:5,11:6}
+        indices=[(m//12-1)*7+steps[m%12] for m in midis]
+        positions=[sy+4*space-(idx-30)*space/2 for idx in indices]
+        head_h=space*.9
+        head_w=head_h*1.45
+        ledgers=set()
+        for idx in indices:
+            if idx<30:ledgers.update(range(28,idx-1,-2))
+            if idx>38:ledgers.update(range(40,idx+1,2))
+        for idx in sorted(ledgers):
+            yy=sy+4*space-(idx-30)*space/2
+            p.line(x-head_w*.8,yy,x+head_w*.8,yy,INK,1.4)
+        for yy in positions:
+            p.ellipse(x-head_w/2,yy-head_h/2,head_w,head_h,
+                      PAPER if duration==2 else INK,INK if duration==2 else None,2)
+        down=min(indices)+max(indices)>=68
+        stem_x=x-head_w/2+1 if down else x+head_w/2-1
+        start=min(positions) if down else max(positions)
+        end=max(positions)+3.5*space if down else min(positions)-3.5*space
+        p.line(stem_x,start,stem_x,end,INK,2)
+
+    for row,(title,description) in enumerate([
+        ('① 柱式：和弦音同时弹','二分音符：整组同时按下，保持两拍；每小节弹两次。'),
+        ('② 半分解：最低音与其余音交替','四分音符：先弹最低音，再把上面两个音一起弹。'),
+        ('③ 全分解：和弦音逐个弹','四分音符：按低音 → 中间音 → 高音 → 中间音的顺序弹。')]):
+        top=240+row*320
+        sy=top+159
+        p.heading(top,title)
+        p.text(80,top+54,description,24,BLUE)
+        staff(p,90,sy,right-90,'treble',space)
+        symbol(p,0xE084,160,sy+space,space)
+        symbol(p,0xE084,160,sy+3*space,space)
+        for bar,(label,midis,fill) in enumerate(voicings):
+            x0=left+bar*bar_width
+            p.rect(x0+4,top+87,bar_width-8,32,fill)
+            p.text(x0,top+92,label,21,BLUE,bar_width,'center')
+            low,middle,high=midis
+            if row==0:
+                events=[(0,2,midis),(2,2,midis)]
+            elif row==1:
+                events=[(0,1,(low,)),(1,1,(middle,high)),(2,1,(low,)),(3,1,(middle,high))]
+            else:
+                events=[(beat,1,(midi,)) for beat,midi in enumerate((low,middle,high,middle))]
+            assert sum(duration for _,duration,_ in events)==4
+            for beat,duration,notes in events:
+                draw_event(x0+(beat+.5)*beat_width,sy,notes,duration)
+            for beat in range(4):
+                p.text(x0+beat*beat_width,sy+119,str(beat+1),20,BLUE,beat_width,'center')
+            end=x0+bar_width
+            p.line(end,sy,end,sy+4*space,INK,2.5 if bar==2 else 1.5)
+        p.line(right-5,sy,right-5,sy+4*space,INK,1)
+
+    p.text(80,1215,'上下看同一小节：只改变弹法，使用的音和音区不变。',24,MUTED)
+    p.text(80,1251,'第三小节省略三音，并把根音重复高一个八度。',24,MUTED)
+    p.exercise('每行三小节，先慢弹，再连续循环。',1300)
 
 
 def make_pages():
@@ -547,7 +664,7 @@ def make_pages():
             p.text(210+i*83,y,value,30,INK,76,'center')
     p.text(96,1296,'大脑底层代码植入中 loading...',26,w=708,align='right')
 
-    p=Page('键盘地图：定位组别','01  /  键盘与音组','')
+    p=Page('键盘地图：认识音组','01  /  键盘与音组','')
     p.para(78,224,'七个白键为一组\n每组黑键规律：2+3\n从两个黑键左边的白键，到三个黑键右边的白键',28)
     coords=piano(p,78,394,744,100,21,108,False,True)
     for octave in range(1,8):
@@ -622,16 +739,18 @@ def make_pages():
     p.para(82,1170,'上面从中央 c¹ 起弹；下面从它左边相邻一组的 c 起弹。\n两组都唱 do re mi fa sol la si，下面一组听起来更低。',27,lh=39)
     p.exercise('遮住表格，沿音阶逐个弹；再核对每条线和每个间。',1270)
 
-    p=Page('音组与五线谱','01  /  常用音组对照  A','沿竖线找琴键。颜色与整张键盘地图保持一致。')
+    p=Page('音组与五线谱（一）','01  /  常用音组对照  A','大字组 · 小字组',title_max_width=558)
+    p.text(78,234,'沿竖线找琴键。颜色与整张键盘地图保持一致。',22,MUTED)
     p.para(660,89,'可以与第二页的\n对照颜色看位置',21,164,BLUE,lh=31)
     group_panel(p,272,2,'bass');group_panel(p,759,3,'bass')
     p.exercise('左手从 c 向左找一组 C，弹 C–D–E；再对照谱面。')
 
-    p=Page('音组与五线谱','01  /  常用音组对照  B','每组白键都唱：do re mi fa sol la si。')
+    p=Page('音组与五线谱（二）','01  /  常用音组对照  B','小字一组 · 小字二组')
+    p.text(78,234,'每组白键都唱：do re mi fa sol la si。',22,MUTED)
     group_panel(p,272,4,'treble');group_panel(p,759,5,'treble')
     p.exercise('右手弹 c¹–e¹–g¹，每次隔一个白键；再在 c² 那组重复。')
 
-    p=Page('认识升降号','01  /  从自然音到变化音','先找到原来的音，再看符号决定弹哪个琴键。')
+    p=Page('认识升号、降号与还原号','01  /  从自然音到变化音','先找到原来的音，再看符号决定弹哪个琴键。')
     p.para(80,252,'黑白键都算：移到紧挨着的下一个琴键，就是半音。',27,744)
     for x,name,code,body,fill in [
         (78,'升号',0xE262,'升高半音\n向右移一个键',YELLOW),
@@ -687,7 +806,7 @@ def make_pages():
     accidental_text(p,80,1233,'× 是重升，♭♭ 是重降：分别升高、降低两个半音。',24)
     p.para(80,1281,'跨 C 的写法要结合音组：如 ♯B 对应右边下一组的 C。',22,744,MUTED,lh=29)
 
-    p=Page('时值：什么时候松开琴键？','02  /  按下 · 保持 · 松开','以四四拍为例。四分音符 = 一拍。')
+    p=Page('音符与休止符：各占几拍？','02  /  按下 · 保持 · 松开','以四四拍为例。四分音符 = 一拍。')
     p.text(78,235,'打开节拍器，调到4/4拍，速度设为60',29,MUTED)
     table(p,300,['音符 / 休止','名称 / 时值','右手在 c² 上怎么做'],[
         ['', '全音符 / 4 拍','按一次，\n匀速数满 1 2 3 4'],['','二分音符 / 2 拍','按一次，\n匀速数满 1 2'],['','四分音符 / 1 拍','每次响声弹一下'],['','八分音符 / 半拍','每拍均匀弹两下'],['','十六分音符 / 1/4 拍','每拍均匀弹四下']], [166,262,316],107,27)
@@ -735,7 +854,7 @@ def make_pages():
             p.text(left,sy+90,duration_labels[number-1],21,BLUE,right-left,'center')
         if bars[-1][0]==5:p.line(bars[-1][2]-5,sy,bars[-1][2]-5,sy+64,INK,1)
 
-    p=Page('节拍：同一个键，弹出律动','02  /  拍号与强弱','都用右手弹 c²。每组开头稍突出，其他音轻一点。')
+    p=Page('认识拍号：每小节怎么数？','02  /  拍号与强弱','都用右手弹 c²。每组开头稍突出，其他音轻一点。')
     p.rect(78,280,744,150,YELLOW)
     p.text(102,293,'4',48,BLUE);p.line(103,354,142,354,BLUE,2);p.text(102,358,'4',48,BLUE)
     p.text(180,296,'上面的 4：每小节四拍',30)
@@ -752,7 +871,7 @@ def make_pages():
         p.text(106,yy+73,str(denominator),34,BLUE,42,'center')
     p.para(80,1165,'下一页：先找小字二组的 do（c²），\n再照着四种拍号，各弹三小节。',29,735,BLUE)
 
-    p=Page('强弱练习：每种弹三小节','02  /  看拍号 · 数拍子 · 弹一弹','都弹小字二组的 do（c²），先看拍号，再数拍。')
+    p=Page('节拍强弱：四种拍号练习','02  /  看拍号 · 数拍子 · 弹一弹','都弹小字二组的 do（c²），先看拍号，再数拍。')
     p.text(78,235,'打开节拍器，带上强弱规律弹。',29,BLUE)
     meters=[('四二拍',2,4,['强','弱']),('四三拍',3,4,['强','弱','弱']),
             ('四四拍',4,4,['强','弱','次强','弱']),('八六拍',6,8,['强','弱','弱','次强','弱','弱'])]
@@ -816,9 +935,10 @@ def make_pages():
         p.elements[-1]['audio']=example['filename']
         p.elements[-1]['audio_name']=example['name']
         p.elements[-1]['attachment_position']=[524,button_y+12]
+        p.elements[-1]['button_rect']=[516,button_y,300,48]
     p.text(80,1296,'快来试试叭！',29,BLUE)
 
-    p=Page('节奏变化：手指何时再落下？','02  /  附点 · 延音线 · 三连音','四分音符为一拍；谱例都弹小字二组 do（c²）。')
+    p=Page('附点、延音线与三连音','02  /  附点 · 延音线 · 三连音','四分音符为一拍；谱例都弹小字二组 do（c²）。')
     p.heading(240,'① 附点：加上自己时值的一半')
     note(p,102,331,'quarter');p.ellipse(126,324,8,8,INK)
     p.text(154,303,'1 + 1/2 = 1.5 拍',28,BLUE)
@@ -915,7 +1035,7 @@ def make_pages():
         p.text(x-22,1246,label,23,GOLD if label=='半' else BLUE,44,'center')
     p.text(80,1286,'mi–fa、si–do 是半音；其余相邻白键是全音。',25)
 
-    p=Page('音程：在琴键上量距离','03  /  先数度数，再辨大小','')
+    p=Page('认识音程：先数度数，再数半音','03  /  先数度数，再辨大小','')
     p.para(80,184,'这有什么用？会分辨大小度数才能在后面学习即兴的时候融会贯通',24,744,BLUE,lh=30)
     p.heading(253,'① 数一数“度数”：起点和终点都算')
     coords=piano(p,118,330,658,127,60,72,False,active=(60,64))
@@ -962,7 +1082,7 @@ def make_pages():
     p.para(80,1061,'即兴时，协和音程常带来安定感；\n不协和音程能制造张力，让音乐有起伏和方向。',27,744,BLUE,lh=38)
     p.para(80,1154,'这里采用基础乐理的常见分类。纯四度在传统和声中，若与最低声部构成，常按不协和处理。例如，同时弹：① 最低音 do ＋ 上方 fa：这组纯四度常需要解决。② 最低音 do ＋ 上方 sol、再上方 do：上面的 sol–do 也是纯四度，但它们与最低音分别形成纯五度、纯八度，整体较稳定，这个纯四度可作为协和音程。所以，还要看最低音是谁，以及整个和弦的组合。',22,742,MUTED,lh=29)
 
-    p=Page('和弦：先认识它的构成','03  /  从音程走向和弦','')
+    p=Page('三和弦：认识根音、三音、五音','03  /  从音程走向和弦','')
     p.para(80,190,'在基础乐理中，和弦通常由三个或更多不同的音，\n按一定音程关系构成。可以同时弹，也可以分解弹。',28,744,lh=39)
     p.heading(320,'① 三和弦有哪些成员？')
     table(p,378,['例子','和弦性质','成员名称','长这个样'],[
@@ -1023,7 +1143,7 @@ def make_pages():
         ['mi（E）','E','Em','Eaug','Edim'],
         ['sol（G）','G','Gm','Gaug','Gdim']], [144,150,150,150,150],55,28)
 
-    p=Page('改一个音，听清色彩从哪里变','03  /  和弦结构与色彩','')
+    p=Page('和弦色彩与 C 大调三和弦','03  /  和弦结构与色彩','')
     p.para(80,210,'根音、音区、力度相同，每次只改一个音，再比较听感。\n以 C 为例，先看音程怎样变，再听色彩怎样变。',26,744,lh=37)
     comparisons=[
         ('C → Cm：mi 降半音；根音到三音由大三度变小三度。',
@@ -1052,17 +1172,11 @@ def make_pages():
 
     accompaniment_workshop()
 
-    p=Page('伴奏型：左手怎么落键？','04  /  先把左手练稳','左手小指、中指、拇指放 do、mi、sol；每格一拍。')
-    patterns=[('① 柱式：整块一起落下','4/4 拍｜厚实、稳定', ['do mi sol','保持','do mi sol','保持'],YELLOW),('② 半分解：低音与和声交替','4/4 拍｜一拍一个动作',['do','mi sol','do','mi sol'],MINT),('③ 分解：和弦音一个个展开','4/4 拍｜流动、轻一点',['do','mi','sol','mi'],LAV)]
-    for i,(a,b,notes,fill) in enumerate(patterns):
-        y=281+i*278;p.heading(y,a);p.text(82,y+59,b,28,BLUE)
-        for k,s in enumerate(notes):
-            x=78+k*186;p.rect(x,y+112,178,100,fill);p.text(x,y+119,str(k+1),26,BLUE,178,'center');p.text(x,y+161,s,25,INK,178,'center')
-    p.para(81,1135,'“保持”是不重弹；新一格换音时松开上一组。\n练 3/4：do / mi+sol / mi+sol，每格一拍。',29)
-    p.exercise('每种循环 4 小节。自检：不踩踏板，也能听清每拍。')
+    accompaniment_patterns()
 
     key_signature_lesson()
     key_signature_practice()
+    accidental_practice()
 
 
 def svg_page(p,font64):
@@ -1139,10 +1253,14 @@ def main():
     if missing:raise ValueError('Missing glyphs: '+repr(''.join(map(chr,missing))))
     opt=subset.Options();opt.flavor='woff2';sub=subset.Subsetter(options=opt);sub.populate(text=text);sub.subset(font);font.flavor='woff2';buf=io.BytesIO();font.save(buf)
     font64=base64.b64encode(buf.getvalue()).decode()
-    for i,p in enumerate(pages,1):(OUT/'svg'/f'{i:02}.svg').write_text(svg_page(p,font64),encoding='utf-8')
+    for i,p in enumerate(pages,1):
+        target=OUT/'svg'/f'{i:02}.svg'
+        temporary=target.with_suffix('.svg.build-tmp')
+        temporary.write_text(svg_page(p,font64),encoding='utf-8')
+        temporary.replace(target)
     pptx_export()
     (OUT/'pages.json').write_text(json.dumps([dict(page=i,title=p.title,file=f'png/{i:02}.png',width=W,height=H) for i,p in enumerate(pages,1)],ensure_ascii=False,indent=2),encoding='utf-8')
-    audio_links=[dict(page=i,filename=e['audio'],name=e['audio_name'],x=e['attachment_position'][0],y=e['attachment_position'][1])
+    audio_links=[dict(page=i,filename=e['audio'],name=e['audio_name'],x=e['attachment_position'][0],y=e['attachment_position'][1],rect=e['button_rect'])
                  for i,p in enumerate(pages,1) for e in p.elements if e.get('audio')]
     (OUT/'audio-links.json').write_text(json.dumps(audio_links,ensure_ascii=False,indent=2),encoding='utf-8')
     (OUT/'content.md').write_text('\n\n'.join(f'## {i:02} {p.title}\n\n'+'\n\n'.join(s for e in p.elements if (s:=e.get('content_text',e.get('s','')))) for i,p in enumerate(pages,1)),encoding='utf-8')

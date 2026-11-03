@@ -1,7 +1,9 @@
 const { routes } = require('../../core/routes');
 const { getAccuracyRating, getSpeedRating } = require('../../core/practice-rating');
+const { getPracticeResult } = require('../../core/practice-result');
+const { withPracticeSharing } = require('../../core/page-sharing');
 
-Page({
+Page(withPracticeSharing({
   data: {
     accuracy: 0,
     wrong: 0,
@@ -9,7 +11,8 @@ Page({
     accuracyRating: '',
     speedRating: '',
     chapterId: '',
-    count: 0
+    count: 0,
+    answerDetails: []
   },
 
   onLoad(query) {
@@ -17,6 +20,7 @@ Page({
     const wrong = Number(query.wrong);
     const time = Number(query.time);
     this.setData({
+      answerDetails: getPracticeResult(),
       accuracy: Number(query.accuracy),
       wrong,
       time,
@@ -42,4 +46,4 @@ Page({
       url: routes.chapters
     });
   }
-});
+}));

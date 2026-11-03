@@ -1,3 +1,4 @@
+@import "../../templates/practice-details.wxss";
 .summary-page { display: flex; flex-direction: column; gap: 24rpx; padding-top: 52rpx; padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); }
 .result-heading { margin-top: 0; }
 .result-item--hero { grid-column: 1 / -1; padding: 38rpx 20rpx; }

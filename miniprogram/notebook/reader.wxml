@@ -1,0 +1,29 @@
+<view wx:if="{{currentPage}}" class="reader">
+  <view class="reader-heading">
+    <text class="reader-count">{{currentPage.number}} / {{pageCount}}</text>
+    <text class="reader-title">{{currentPage.title}}</text>
+  </view>
+  <view class="reader-hint">点页面可放大查看<text wx:if="{{currentPage.tracks.length}}"> · 点“听示范”播放声音</text></view>
+  <view wx:if="{{imageLoading}}" class="reader-message">正在打开手札…</view>
+  <view wx:if="{{imageError}}" class="reader-message">页面加载失败，请返回目录重新打开。</view>
+  <view class="reader-sheet">
+    <image class="reader-image" src="{{currentPage.image}}" mode="widthFix" bindtap="previewPage" bindload="imageLoaded" binderror="imageFailed" aria-label="第 {{currentPage.number}} 页，{{currentPage.title}}，点击放大" />
+    <button wx:for="{{currentPage.tracks}}" wx:key="id" class="score-audio {{activeTrackId === item.id ? 'score-audio--active' : ''}}" style="{{item.style}}" data-id="{{item.id}}" catchtap="toggleAudio" hover-class="none" aria-label="{{activeTrackId === item.id ? '停止' : '播放'}}{{item.name}}，速度 {{item.bpm}}">
+      <view class="score-audio-label" style="{{item.labelStyle}}">{{activeTrackId === item.id ? (audioState === 'loading' ? '加载中…' : '■ 停止') : '▶ 听示范'}}</view>
+    </button>
+  </view>
+  <view wx:if="{{currentPage.tracks.length}}" class="reader-audio-list">
+    <view class="reader-audio-heading">本页声音示范</view>
+    <button wx:for="{{currentPage.tracks}}" wx:key="id" class="audio-row" data-id="{{item.id}}" bindtap="toggleAudio">
+      <view><view class="audio-name">{{item.name}}</view><view class="audio-tempo">速度 {{item.bpm}} · 四分音符为一拍</view></view>
+      <text class="audio-action">{{activeTrackId === item.id ? (audioState === 'loading' ? '加载中' : '停止') : '播放'}}</text>
+    </button>
+    <view class="audio-note">点一次播放，再点停止；播放结束后可重新听。</view>
+  </view>
+  <view class="reader-toolbar">
+    <button bindtap="backToContents">目录</button>
+    <button bindtap="previousPage" disabled="{{currentPage.number === 1}}">上一页</button>
+    <picker mode="selector" range="{{pageOptions}}" value="{{pageIndex}}" bindchange="choosePage" class="reader-picker"><view class="reader-page-select">{{currentPage.number}} / {{pageCount}} ▾</view></picker>
+    <button bindtap="nextPage" disabled="{{currentPage.number === pageCount}}">下一页</button>
+  </view>
+</view>

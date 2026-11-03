@@ -10,6 +10,10 @@ test('mistakes page refreshes local records, selects a real count and stays empt
   let navigationUrl;
   global.Page = (definition) => { page = definition; };
   global.wx = {
+    getEnterOptionsSync: () => ({ scene: 1001 }),
+    showShareMenu() {},
+    onCopyUrl() {},
+    offCopyUrl() {},
     getStorageSync: (key) => storage.has(key) ? structuredClone(storage.get(key)) : '',
     setStorageSync: (key, value) => storage.set(key, structuredClone(value)),
     redirectTo({ url }) { navigationUrl = url; }

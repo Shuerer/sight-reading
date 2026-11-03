@@ -1,19 +1,7 @@
 {
   "libVersion": "3.17.1",
   "projectname": "%E6%97%A0%E8%84%91%E8%AF%86%E8%B0%B1",
-  "condition": {
-    "miniprogram": {
-      "list": [
-        {
-          "name": "pages/nayin-lab/index",
-          "pathName": "pages/nayin-lab/index",
-          "query": "",
-          "scene": null,
-          "launchMode": "default"
-        }
-      ]
-    }
-  },
+  "condition": {},
   "setting": {
     "urlCheck": false,
     "coverView": false,
@@ -29,6 +17,7 @@
     "compileHotReLoad": true,
     "checkInvalidKey": true,
     "ignoreDevUnusedFiles": true,
-    "bigPackageSizeSupport": false
+    "bigPackageSizeSupport": false,
+    "useGlassEaselForWxml": false
   }
 }

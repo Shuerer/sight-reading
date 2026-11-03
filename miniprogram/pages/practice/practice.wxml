@@ -1,7 +1,15 @@
 <view class="page practice-page" wx:if="{{currentQuestion}}">
   <view class="practice-top">
-    <view class="chapter-title">{{isMistakePractice ? '错题练习' : chapter.title}}</view>
-    <view class="practice-progress-label">第 {{currentIndex}} / {{questionCount}} 题</view>
+    <view class="practice-heading">
+      <view class="practice-heading-text">
+        <view class="chapter-title">{{isMistakePractice ? '错题练习' : chapter.title}}</view>
+        <view class="practice-progress-label">第 {{currentIndex}} / {{questionCount}} 题</view>
+      </view>
+      <view class="alarm-clock" aria-label="本轮用时 {{elapsedSeconds}} 秒">
+        <view class="alarm-feet" aria-hidden="true"></view>
+        <view class="alarm-face"><text class="alarm-time">{{elapsedSeconds}}</text><text class="alarm-unit">秒</text></view>
+      </view>
+    </view>
     <view class="potion-track">
       <view class="potion-fill" style="width: {{currentIndex / questionCount * 100}}%;"></view>
       <view class="clef-marker" style="left: {{currentIndex / questionCount * 100}}%;">𝄞</view>
@@ -21,7 +29,7 @@
   </view>
 
   <view class="option-area">
-    <button wx:for="{{answerOptions}}" wx:key="id" class="answer-button" data-option-index="{{index}}" bindtap="chooseAnswer">
+    <button wx:for="{{answerOptions}}" wx:key="id" class="answer-button" data-question-id="{{currentQuestion.id}}" data-option-index="{{index}}" bindtap="chooseAnswer">
       <view class="answer-notes">
         <text
           wx:for="{{item.notes}}"

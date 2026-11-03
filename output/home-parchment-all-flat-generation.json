@@ -1,0 +1,11 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit.\nEdit this exact parchment PNG with ONE localized change only: remove the remaining curled TOP-LEFT corner and flatten it.\nFill the top-left corner out into ordinary flat paper, continuing the existing warm yellow/apricot gradient and fine paper fibers. Remove the entire lifted flap, brown curl shadow, crease, bulky folds, and diagonal cut. The top edge and left edge should meet as a simple gently rounded, lightly irregular flat paper corner. Thin paper, no bulge, no roll, no fold, no raised corner, no dark patch. All FOUR corners must now lie flat (the other three already do).\nStrictly preserve everything outside that small top-left corner region: all existing small gold music notes and five-line staff ornaments, their exact positions and visual strength, the bright warm parchment colors and gradient, paper grain, full sheet dimensions, and lower-half decorations. Do not add or remove any music ornaments. No changes to the overall composition. Retain the same tall portrait aspect ratio and same small transparent margin. True transparent alpha outside the sheet. No UI, text, floral frame, cards, extra objects, base board or watermark.",
+  "source": "miniprogram/assets/home/parchment-all-flat-source.png",
+  "productionAsset": "miniprogram/assets/home-release/parchment-fine-music.png",
+  "changes": [
+    "Flattened remaining top-left curl"
+  ],
+  "layout": "Flower wreath, card assets, text and layout code untouched",
+  "preview": "output/home-responsive-390x756-safe34.png"
+}

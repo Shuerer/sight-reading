@@ -1,11 +1,39 @@
 <view class="page notebook-page">
   <view class="notebook-paper">
     <view class="notebook-eyebrow">从一枚音符开始</view>
+    <view class="notebook-watermark notebook-watermark--corner" aria-hidden="true">by 树尔耳</view>
     <view class="notebook-title">乐理手札</view>
     <view class="notebook-rule" aria-hidden="true"></view>
-    <image class="notebook-cover" src="/assets/home-release/journal-illustration.png" mode="aspectFit" aria-hidden="true" />
-    <view class="notebook-status">手札内容整理中</view>
-    <view class="notebook-description">乐理基础知识将在这里陆续更新。</view>
+    <view class="notebook-status">钢琴小白的学霸笔记</view>
+    <view class="notebook-description">呕心沥血两个月，本人整理了对初学者而言最简单实用的乐理笔记，将晦涩难懂的术语转化成大白话，感谢支持！</view>
+    <button class="primary-button notebook-start" data-page="1" bindtap="openPage">从第一页开始</button>
+  </view>
+
+  <view class="notebook-section" wx:for="{{sections}}" wx:key="first" wx:for-item="section">
+    <view class="section-heading">{{section.title}}</view>
+    <view class="section-description">{{section.description}}</view>
+    <button class="notebook-page-link" wx:for="{{section.pages}}" wx:key="number" data-page="{{item.number}}" bindtap="openPage">
+      <text class="page-number">{{item.number}}</text>
+      <text class="page-name">{{item.title}}</text>
+      <text wx:if="{{item.tracks.length}}" class="page-audio">♪</text>
+      <text class="page-arrow">›</text>
+    </button>
+  </view>
+
+  <view class="author-letter">
+    <view class="letter-title">致读者</view>
+    <view class="letter-greeting">读者您好，</view>
+    <view class="letter-paragraph"><text selectable="true">我是小程序作者姚思雨，你也可以叫我树尔耳。我想写一些自己的心路历程，即使它不太能被看见。</text></view>
+    <view class="letter-paragraph"><text selectable="true">在这个动荡浮躁，被快短急裹挟着向前的时代，“沉下来”变成了奢侈。</text></view>
+    <view class="letter-paragraph"><text selectable="true">我不是科班出身的音乐生，只是在15岁那年有幸与钢琴结缘，便一头扎进了黑白键的世界。那时三观尚未形成，遇事钻牛角尖，被指责，不理解，愤懑、委屈、不甘。有一次我戴上耳机弹琴，那些争吵指责都被琴音屏蔽，整个人进入心流，忘记时间，那些黑色的情绪化作音符消散，好爽！</text></view>
+    <view class="letter-paragraph"><text selectable="true">包括现在也是，只要能弹琴，什么原生家庭，什么人际关系，什么意义，都忘了，只有练琴。</text></view>
+    <view class="letter-paragraph"><text selectable="true">我想这就是音乐的意义，不是成为演奏家，而是让情绪有出口，灵魂能栖息</text></view>
+    <view class="letter-paragraph"><text selectable="true">我有幸系统学习了所有与钢琴和乐理相关的知识，搭建了一套还算完备的体系。凭着对音乐的一腔热爱，考取了高中音乐教师资格证。</text></view>
+    <view class="letter-paragraph"><text selectable="true">我想帮助无数个小时候幻想过手指在琴键上飞舞，有钢琴梦的人实现愿望，帮你判断问题，陪你走过最难熬的打基阶段，给你鼓励。我深知自学钢琴的痛点，盲目瞎练是很容易有挫败感的，只有知道自己的问题在哪，才能精准打击。</text></view>
+    <view class="letter-paragraph"><text selectable="true">我很乐意为大家答疑解惑，我想让每个人都感受到钢琴带来的快乐。如果你也舍不得花重金去学琴，但心中一直有个钢琴梦，欢迎来找我聊聊。让我们一起，把热爱变成触手可及的快乐。</text></view>
+    <view class="letter-signature">树尔耳</view>
+    <view class="letter-contact"><text selectable="true">18694059181</text></view>
+    <view class="notebook-watermark notebook-watermark--letter" aria-hidden="true">by 树尔耳</view>
   </view>
 
   <button class="contact-fab" aria-label="联系人工客服" bindtap="openContactPanel" hover-class="contact-fab--pressed">

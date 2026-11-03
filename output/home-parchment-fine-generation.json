@@ -1,0 +1,24 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: precise-object-edit.\nAsset type: transparent parchment background overlay for a mobile app.\nEdit the provided warm golden parchment image. PRESERVE the current bright warm buttercream-to-golden-apricot gradient, fine paper fibers, single irregular sheet silhouette, and actual transparent background outside the paper. The user likes this warm gradient. Do not make the sheet white, gray, desaturated, muddy, brown or darker overall.\nREPLACE ALL MUSIC DECORATION: remove the enormous heavy treble clefs and solid music notes. Instead add only very delicate SMALL TO MEDIUM fine-line musical manuscript fragments in faint warm honey/caramel ink. Hairline five-line staves, tiny thin-line treble clefs, and small graceful outline or fine-stroke music notes, around 12-18% visual contrast against the paper. Decoration must be subordinate and whisper-light, visible on close inspection, never the focal point. No thick strokes, no broad filled silhouettes, no large bold clefs, no blue or gray ink. Distribute 4-5 loose asymmetric short angled fragments naturally across the sheet, including left upper-middle, middle diagonal and right lower-middle; these can run BEHIND future UI cards, with only partial fragments later exposed. Each clef should be only about 4-7% of paper width, each note about 1.5-3% of width. Do not put everything in neatly aligned corners, do not reserve a giant empty UI rectangle, no regular repeating pattern, no rigid border.\nCORNERS: both the TOP LEFT CORNER and BOTTOM RIGHT CORNER must gently curl upward, showing a warm golden underside with a soft caramel shadow, creating paper depth. Curl each diagonal corner inward by about 7-9% of the sheet width. The other two corners stay naturally flat. No burnt edge or damage.\nOne tall portrait paper, same approximate 1:2.16 ratio, small transparent margin, flat front-facing top-down view. ONLY paper and printed fine-line music ornaments. No base board beneath it. No UI cards, objects, books, flowers, characters, text, lettering, logos or watermarks.",
+  "source": "miniprogram/assets/home/parchment-fine-music-source.png",
+  "productionAsset": "miniprogram/assets/home-release/parchment-fine-music.png",
+  "export": {
+    "width": 432,
+    "height": 932,
+    "bytes": 281592,
+    "transparent": true
+  },
+  "baseGradient": {
+    "angle": "165deg",
+    "stops": [
+      "#cf9148 0%",
+      "#e6b76d 36%",
+      "#dfaa5d 68%",
+      "#be7e36 100%"
+    ]
+  },
+  "paperPlacement": { "width": "106%", "left": "-3%", "reason": "Compensate for transparent source margins so paper fills the screen width." },
+  "cardFont": "HomeRounded (ZCOOL QingKe HuangYou subset)",
+  "preview": "output/home-responsive-390x756-safe34.png"
+}

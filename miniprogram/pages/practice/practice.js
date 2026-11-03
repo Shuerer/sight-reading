@@ -5,6 +5,8 @@ const { getSpeedThresholds } = require('../../core/practice-rating');
 const { routes } = require('../../core/routes');
 const { renderStaffSvg } = require('../../core/staff-renderer');
 const { getMistakes, saveWrongAnswer, removeMistake } = require('../../core/mistake-store');
+const { clearPracticeResult, savePracticeResult } = require('../../core/practice-result');
+const { withPracticeSharing } = require('../../core/page-sharing');
 
 function getStaffImage(question) {
   const svg = renderStaffSvg(question);
@@ -21,7 +23,7 @@ function getAnswerOptions(question) {
   return options;
 }
 
-Page({
+Page(withPracticeSharing({
   data: {
     chapter: null,
     isMistakePractice: false,
@@ -34,7 +36,8 @@ Page({
     answerOptions: [],
     correctCount: 0,
     wrongCount: 0,
-    clearedCount: 0
+    clearedCount: 0,
+    elapsedSeconds: '0.0'
   },
 
   onLoad(query) {
@@ -67,6 +70,9 @@ Page({
     }
 
     this.startedAt = Date.now();
+    this.questionStartedAt = this.startedAt;
+    this.answers = [];
+    clearPracticeResult();
 
     this.setData({
       chapter,
@@ -80,17 +86,51 @@ Page({
       answerOptions: getAnswerOptions(questions[0]),
       correctCount: 0,
       wrongCount: 0,
-      clearedCount: 0
+      clearedCount: 0,
+      elapsedSeconds: '0.0'
     });
+  },
+
+  onShow() {
+    this.stopTimer();
+    if (this.answers.length === this.data.questionCount) return;
+    this.updateTimer();
+    this.timer = setInterval(() => this.updateTimer(), 100);
+  },
+
+  onHide() { this.stopTimer(); },
+  onUnload() { this.stopTimer(); },
+
+  updateTimer() {
+    this.setData({ elapsedSeconds: ((Date.now() - this.startedAt) / 1000).toFixed(1) });
+  },
+
+  stopTimer() {
+    clearInterval(this.timer);
+    this.timer = null;
   },
 
   chooseAnswer(event) {
     const { questions, questionCount, currentIndex, currentQuestion, correctCount, wrongCount } = this.data;
     if (correctCount + wrongCount === questionCount) return;
+    const { questionId, optionIndex } = event.currentTarget.dataset;
+    if (questionId !== currentQuestion.id) return;
 
     const answeredAt = Date.now();
-    const option = this.data.answerOptions[event.currentTarget.dataset.optionIndex];
+    const option = this.data.answerOptions[optionIndex];
     const correct = isCorrectAnswer(currentQuestion, option);
+    const elapsedMs = answeredAt - this.questionStartedAt;
+    this.answers.push({
+      questionId: currentQuestion.id,
+      number: currentIndex,
+      staffImage: this.data.staffImage,
+      selectedNotes: option.notes,
+      correctNotes: currentQuestion.notes,
+      correct,
+      elapsedMs,
+      seconds: (elapsedMs / 1000).toFixed(3)
+    });
+    this.questionStartedAt = answeredAt;
     const nextCorrectCount = correctCount + (correct ? 1 : 0);
     const nextWrongCount = wrongCount + (correct ? 0 : 1);
     let clearedCount = this.data.clearedCount;
@@ -103,10 +143,13 @@ Page({
     this.setData({ correctCount: nextCorrectCount, wrongCount: nextWrongCount, clearedCount });
 
     if (currentIndex === questionCount) {
+      this.stopTimer();
+      savePracticeResult(this.answers);
       const accuracy = Math.round(nextCorrectCount / questionCount * 100);
       const time = (answeredAt - this.startedAt) / 1000;
+      this.setData({ elapsedSeconds: time.toFixed(1) });
       const url = this.data.isMistakePractice
-        ? `${routes.mistakeSummary}?right=${nextCorrectCount}&cleared=${clearedCount}&remaining=${getMistakes().length}&time=${Math.floor(time)}`
+        ? `${routes.mistakeSummary}?right=${nextCorrectCount}&cleared=${clearedCount}&remaining=${getMistakes().length}&time=${time}`
         : `${routes.summary}?accuracy=${accuracy}&wrong=${nextWrongCount}&time=${time}&chapterId=${this.data.chapter.id}&count=${questionCount}`;
       wx.redirectTo({
         url
@@ -122,4 +165,4 @@ Page({
       answerOptions: getAnswerOptions(nextQuestion)
     });
   }
-});
+}));

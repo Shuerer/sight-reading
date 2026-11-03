@@ -1,0 +1,236 @@
+{
+  "durationSeconds": 108.0,
+  "sampleRate": 44100,
+  "channels": 2,
+  "tuning": "A4=440 Hz; equal temperament",
+  "voice": false,
+  "pitchComparison": [
+    {
+      "at": 14.0,
+      "note": "C3",
+      "midi": 48,
+      "hz": 130.8127826502993
+    },
+    {
+      "at": 17.0,
+      "note": "C5",
+      "midi": 72,
+      "hz": 523.2511306011972
+    }
+  ],
+  "keyboard": [
+    {
+      "at": 25.0,
+      "note": "C4",
+      "midi": 60,
+      "hz": 261.6255653005986
+    },
+    {
+      "at": 25.75,
+      "note": "D4",
+      "midi": 62,
+      "hz": 293.6647679174076
+    },
+    {
+      "at": 26.5,
+      "note": "E4",
+      "midi": 64,
+      "hz": 329.6275569128699
+    },
+    {
+      "at": 27.25,
+      "note": "F4",
+      "midi": 65,
+      "hz": 349.2282314330039
+    },
+    {
+      "at": 28.0,
+      "note": "G4",
+      "midi": 67,
+      "hz": 391.99543598174927
+    },
+    {
+      "at": 28.75,
+      "note": "A4",
+      "midi": 69,
+      "hz": 440.0
+    },
+    {
+      "at": 29.5,
+      "note": "B4",
+      "midi": 71,
+      "hz": 493.8833012561241
+    },
+    {
+      "at": 30.25,
+      "note": "C5",
+      "midi": 72,
+      "hz": 523.2511306011972
+    }
+  ],
+  "rhythm": [
+    {
+      "at": 76.0,
+      "group": 1,
+      "beat": 1,
+      "accent": true
+    },
+    {
+      "at": 76.75,
+      "group": 1,
+      "beat": 2,
+      "accent": false
+    },
+    {
+      "at": 77.5,
+      "group": 1,
+      "beat": 3,
+      "accent": false
+    },
+    {
+      "at": 78.25,
+      "group": 1,
+      "beat": 4,
+      "accent": false
+    },
+    {
+      "at": 79.0,
+      "group": 2,
+      "beat": 1,
+      "accent": true
+    },
+    {
+      "at": 79.75,
+      "group": 2,
+      "beat": 2,
+      "accent": false
+    },
+    {
+      "at": 80.5,
+      "group": 2,
+      "beat": 3,
+      "accent": false
+    },
+    {
+      "at": 81.25,
+      "group": 2,
+      "beat": 4,
+      "accent": false
+    }
+  ],
+  "melody": [
+    {
+      "at": 89.0,
+      "note": "C4",
+      "midi": 60,
+      "hz": 261.6255653005986,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 89.6,
+      "note": "C4",
+      "midi": 60,
+      "hz": 261.6255653005986,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 90.2,
+      "note": "G4",
+      "midi": 67,
+      "hz": 391.99543598174927,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 90.8,
+      "note": "G4",
+      "midi": 67,
+      "hz": 391.99543598174927,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 91.4,
+      "note": "A4",
+      "midi": 69,
+      "hz": 440.0,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 92.0,
+      "note": "A4",
+      "midi": 69,
+      "hz": 440.0,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 92.6,
+      "note": "G4",
+      "midi": 67,
+      "hz": 391.99543598174927,
+      "beats": 2,
+      "duration": 1.2
+    },
+    {
+      "at": 93.8,
+      "note": "F4",
+      "midi": 65,
+      "hz": 349.2282314330039,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 94.4,
+      "note": "F4",
+      "midi": 65,
+      "hz": 349.2282314330039,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 95.0,
+      "note": "E4",
+      "midi": 64,
+      "hz": 329.6275569128699,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 95.6,
+      "note": "E4",
+      "midi": 64,
+      "hz": 329.6275569128699,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 96.2,
+      "note": "D4",
+      "midi": 62,
+      "hz": 293.6647679174076,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 96.8,
+      "note": "D4",
+      "midi": 62,
+      "hz": 293.6647679174076,
+      "beats": 1,
+      "duration": 0.6
+    },
+    {
+      "at": 97.4,
+      "note": "C4",
+      "midi": 60,
+      "hz": 261.6255653005986,
+      "beats": 2,
+      "duration": 1.2
+    }
+  ],
+  "melodyEnd": 98.6
+}

@@ -22,7 +22,10 @@ try {
   New-Item -ItemType Directory -Path $checkDir -Force | Out-Null
   $presentation.SaveAs($sourceFile, 24, -1)
   foreach ($slide in $presentation.Slides) {
-    $slide.Export((Join-Path $checkDir ('{0:D2}.png' -f $slide.SlideIndex)), 'PNG', 900, 1440)
+    $targetImage = Join-Path $checkDir ('{0:D2}.png' -f $slide.SlideIndex)
+    $temporaryImage = Join-Path $checkDir ('{0:D2}.render-tmp.png' -f $slide.SlideIndex)
+    $slide.Export($temporaryImage, 'PNG', 900, 1440)
+    [IO.File]::Move($temporaryImage, $targetImage, $true)
   }
   Write-Output ('PowerPoint opened, saved, and rendered {0} slides.' -f $presentation.Slides.Count)
 } finally {

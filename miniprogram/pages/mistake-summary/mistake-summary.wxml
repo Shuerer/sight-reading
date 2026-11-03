@@ -10,4 +10,5 @@
 
   <button class="primary-button" bindtap="continuePractice">继续练错题</button>
   <button class="secondary-button" bindtap="goHome">回到首页</button>
+  <include src="../../templates/practice-details.wxml" />
 </view>

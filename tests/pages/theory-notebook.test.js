@@ -5,6 +5,10 @@ const test = require('node:test');
 const vm = require('node:vm');
 const { createRequire } = require('node:module');
 
+const originalWx = global.wx;
+test.beforeEach(() => { global.wx = { getEnterOptionsSync: () => ({ scene: 1001 }) }; });
+test.afterEach(() => { global.wx = originalWx; });
+
 const pagePath = path.resolve(__dirname, '../../miniprogram/pages/theory-notebook/index.js');
 const configPath = path.resolve(__dirname, '../../miniprogram/config/customer-service.js');
 
@@ -20,7 +24,8 @@ function loadPage(config = { customerServiceReady: false, personalWechatId: '' }
     wx: {
       setClipboardData(options) { calls.push({ method: 'setClipboardData', options }); },
       showToast(options) { calls.push({ method: 'showToast', options }); },
-      openCustomerServiceChat(options) { calls.push({ method: 'openCustomerServiceChat', options }); }
+      openCustomerServiceChat(options) { calls.push({ method: 'openCustomerServiceChat', options }); },
+      navigateTo(options) { calls.push({ method: 'navigateTo', options }); }
     }
   }, { filename: pagePath });
   const page = {
@@ -55,6 +60,16 @@ test('opening and closing contact choices does not start a conversation or copy 
   page.openContactPanel();
   assert.equal(page.data.contactPanelOpen, true);
   assert.deepEqual(calls, []);
+});
+
+test('contents opens the selected reading page without requiring contact', () => {
+  const { page, calls } = loadPage();
+  assert.equal(page.data.pageCount, 28);
+  assert.equal(page.data.sections.length, 5);
+  page.openPage({ currentTarget: { dataset: { page: 11 } } });
+  assert.equal(calls[0].method, 'navigateTo');
+  assert.equal(calls[0].options.url, '/notebook-rhythm/index?page=11');
+  assert.equal(page.data.contactPanelOpen, false);
 });
 
 test('an unconfigured personal contact cannot write a placeholder to the clipboard', () => {

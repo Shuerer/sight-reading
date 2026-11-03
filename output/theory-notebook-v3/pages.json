@@ -1,0 +1,121 @@
+[
+  {
+    "page": 1,
+    "title": "钢琴小白的学霸笔记",
+    "file": "png/01.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 2,
+    "title": "键盘地图：先找中央 C",
+    "file": "png/02.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 3,
+    "title": "大谱表：看见音，就能找键",
+    "file": "png/03.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 4,
+    "title": "键盘 ↔ 大谱表 · 低音区",
+    "file": "png/04.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 5,
+    "title": "键盘 ↔ 大谱表 · 中高音区",
+    "file": "png/05.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 6,
+    "title": "时值：什么时候松开琴键？",
+    "file": "png/06.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 7,
+    "title": "节拍：同一个键，弹出律动",
+    "file": "png/07.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 8,
+    "title": "节奏变化：手指何时再落下？",
+    "file": "png/08.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 9,
+    "title": "音程：在琴键上量距离",
+    "file": "png/09.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 10,
+    "title": "和弦：把三个键一起按下",
+    "file": "png/10.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 11,
+    "title": "转位：把手移近一点",
+    "file": "png/11.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 12,
+    "title": "即兴编配：两只手怎样合作？",
+    "file": "png/12.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 13,
+    "title": "伴奏型：左手怎么落键？",
+    "file": "png/13.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 14,
+    "title": "完整示范：给八小节配伴奏",
+    "file": "png/14.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 15,
+    "title": "把示范弹成自己的版本",
+    "file": "png/15.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 16,
+    "title": "附录：键盘最左边的音",
+    "file": "png/16.png",
+    "width": 900,
+    "height": 1440
+  },
+  {
+    "page": 17,
+    "title": "附录：键盘最右边的音",
+    "file": "png/17.png",
+    "width": 900,
+    "height": 1440
+  }
+]

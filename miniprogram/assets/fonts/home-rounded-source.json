@@ -1,0 +1,18 @@
+{
+  "family": "HomeRounded",
+  "upstream_family": "ZCOOL KuaiLe",
+  "upstream_version": "1.000",
+  "upstream_repository": "https://github.com/googlefonts/zcool-kuaile",
+  "official_license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/OFL.txt",
+  "license": "SIL Open Font License 1.1",
+  "copyright": "Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)",
+  "official_subset_css": "@font-face {\n  font-family: 'ZCOOL KuaiLe';\n  font-style: normal;\n  font-weight: 400;\n  src: url(https://fonts.gstatic.com/l/font?kit=tssqApdaRQokwFjFJjvM6h2WppTLTcH3P2642pf-Aa4qQecs-ZqIDq8SMgEu65-ANDFqcJKA48f2CIoRH2T-qXtV-acnEQ7_jnTwRzScgQ91&skey=4a28408937fb030&v=v22) format('truetype');\n}\n",
+  "glyphs": "快速识谱错题本乐理手札纳音开发中敬请期待",
+  "source_sha256": "03cbbee08107bf50daccd3dcc06ef9fb7ffbfa18120a1d4127e9558e353502ab",
+  "woff_sha256": "9939e837e7add8611c9986f7f8058f50db9a736afc2dbe8b9c5d5bd3211448f0",
+  "woff_bytes": 3928,
+  "wxss_bytes": 5463,
+  "changes": "Google Fonts text subset; internal family renamed HomeRounded; WOFF encoding; Base64 embedded in WXSS.",
+  "runtime": "The complete font subset is embedded in WXSS; no network font request.",
+  "wxss_reference": "https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/icon/README.md"
+}

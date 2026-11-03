@@ -19,4 +19,5 @@
   <button class="primary-button" bindtap="retryPractice">再练一次</button>
   <button class="secondary-button" bindtap="goToMistakes">看错题</button>
   <button class="secondary-button" bindtap="goToChapters">回到章节</button>
+  <include src="../../templates/practice-details.wxml" />
 </view>

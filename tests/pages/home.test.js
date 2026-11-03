@@ -5,11 +5,15 @@ const test = require('node:test');
 const vm = require('node:vm');
 const { createRequire } = require('node:module');
 
+const originalWx = global.wx;
+test.beforeEach(() => { global.wx = { getEnterOptionsSync: () => ({ scene: 1001 }) }; });
+test.afterEach(() => { global.wx = originalWx; });
+
 const root = path.resolve(__dirname, '../..');
 const homeWxmlPath = path.join(root, 'miniprogram/pages/home/home.wxml');
 const homeAssets = [
-  'parchment-background.png',
-  'practice-illustration.png',
+  'parchment-fine-music.png',
+  'practice-illustration-clean.png',
   'mistake-illustration.png',
   'journal-illustration.png',
   'nayin-illustration.png'

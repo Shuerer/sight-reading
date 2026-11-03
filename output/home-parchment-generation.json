@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "generatedSource": "miniprogram/assets/home/parchment-light-music-source.png",
+  "productionAsset": "miniprogram/assets/home-release/parchment-light-music.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: production-ready transparent parchment background overlay for a portrait mobile music-learning homepage.\nCreate ONE tall flat front-facing ivory parchment sheet isolated on a genuinely transparent background. Approximate portrait aspect ratio 1:2.16 (e.g. 1024 x 2208). The parchment occupies 96% of the canvas width and 96% of its height, leaving a small transparent margin on every side for the app's separate pale warm background to show. It is a broad, almost rectangular single sheet, softly imperfect deckled edges, subtle thickness, one tiny gently lifted lower-right corner, a very soft contact shadow. This is the lighter refined equivalent of an old sheet of music paper, elegant academy / gentle vintage mood.\nThe paper itself must be VERY LIGHT luminous warm ivory, nearly white (#fffdf5 center, #f7f0e1 edges), never ochre or saturated yellow. Texture: extremely fine paper fibers, subtle natural cloudy variation, faint edge wear, no dirty spots, no burn marks, no cracks, no broad vignette. Keep most of the page almost white and beautifully quiet.\nAdd delicate decorative musical engraving in soft muted blue-gray (#a8b5b7) and a little pale warm taupe (#b9ab94). Near the BOTTOM LEFT, within the bottom 12 percent of the sheet, a graceful recognizable treble clef on a small flowing FIVE-line staff with four elegant music notes, lines fading softly toward the center. At the extreme UPPER RIGHT corner, a very small faint echo of three music notes. These are subtle decorative fragments, not a complete score. Keep the central 85 percent of the canvas clear of music marks to let real app cards overlay it. Delicate line art, about 20–30 percent visual intensity, no bold brown or black.\nThe deliverable is ONLY the single paper overlay with sparse printed music details, no base surface beneath it. Actual transparency outside the paper, not a checkerboard drawn into the image. No UI, no four cards, no buttons, no floral frame, no books, no pencils, no characters, no text, no lettering, no numerals, no logo, no watermark, no border frame, no extra objects. Top-down orthographic view, no perspective.",
+  "export": {
+    "width": 432,
+    "height": 932,
+    "format": "PNG",
+    "transparent": true,
+    "bytes": 261054
+  },
+  "preview": "output/home-background-after-390.png"
+}

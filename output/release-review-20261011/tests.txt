@@ -1,0 +1,210 @@
+✔ persists only ids and timestamps, updates duplicates, sorts and removes mistakes (1.5787ms)
+✔ does not hide storage failures or replace malformed stored data (0.4655ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20.3067
+✔ accuracy ratings cover every correct-answer count at each supported question count (1.4291ms)
+✔ speed ratings include exact boundaries but exclude even one millisecond over them (0.2812ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.5232
+✔ contains the frozen 232-question MVP bank (0.7735ms)
+✔ uses unique question ids and complete note data for every question (0.5561ms)
+✔ single-note questions expose four ordered pitch options (1.2589ms)
+✔ double-note questions use allowed intervals and unique ordered options (0.8716ms)
+✔ treble range includes both ledger-line bounds and octave boundary (0.2383ms)
+✔ bass single notes start and end at the correct pitch labels (0.1958ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26.1247
+✔ counts notes without branching by note count (1.0269ms)
+✔ builds an answer key from complete pitch labels (0.1763ms)
+✔ judges answers by complete pitch identity (0.1627ms)
+✔ chapters describe note counts instead of question types (0.6465ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20.5045
+✔ shows only question counts supported by unique question count (1.9523ms)
+✔ orders mistakes by newest error time first (0.2021ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.6616
+✔ uses the documented staff layout and shared step coordinates (1.5095ms)
+✔ draws all intervening ledger lines, including for notes in outer spaces (0.2458ms)
+✔ rendered tilted noteheads fill each staff space and stay centered on line notes (1.0401ms)
+✔ renders every bank note from its own step and keeps each clef fixed (6.1838ms)
+✔ stacked seconds remain distinguishable and ledger lines are deduplicated (0.5304ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31.5822
+✔ sixty-jiazi data keeps sound coordinates separate from nayin imagery (0.8256ms)
+✔ 壬子 produces the specified deterministic four-measure melody (1.5214ms)
+✔ all generated melodies stay in scale, end on the tonic and span four measures (6.1197ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30.3407
+✔ score storage persists deterministic score JSON locally (2.0971ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23.9687
+✔ chapter selection starts practice directly with the persisted shared count (8.9282ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.3003
+✔ home uses structured cards with local visual assets (3.0064ms)
+✔ home opens the registered notebook page without adding a customer service entry (7.3135ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28.0095
+✔ mistakes page refreshes local records, selects a real count and stays empty after clearing (9.7424ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.9043
+✔ nayin lab opens on 壬子 and regenerates the same local score (11.9834ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28.6425
+✔ all reading pages and seven sound examples match the reviewed v4 assets exactly (39.1366ms)
+✔ main and all reading packages fit the per-package budget (69.0677ms)
+✔ audio plays only after a tap, uses the selected source and can be stopped (4.2531ms)
+✔ switching examples stops the old sound and ignores its late callbacks (1.3692ms)
+✔ completion permits replay, hiding and unloading release sound once (1.5294ms)
+✔ playback error clears loading state and allows an explicit retry (1.1692ms)
+✔ in-package page changes stop audio; crossing a package replaces the reading route (1.2903ms)
+✔ first and last pages cannot navigate outside the book (2.0653ms)
+✔ enlargement resolves a packaged image path and contents returns to the existing catalogue (1.4409ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.8721
+✔ practice renders answer options from generic note arrays (1.28ms)
+✔ loads the requested number of unique questions and current options (31.9066ms)
+✔ samples from the whole chapter using randomness (1.4446ms)
+✔ all four answer positions are equally reachable and shuffled clicks are judged correctly in every chapter (27.2925ms)
+✔ judges treble-single answers and navigates once with final statistics (2.7476ms)
+✔ judges bass-single answers and navigates once with final statistics (1.1546ms)
+✔ judges mixed-single answers and navigates once with final statistics (1.2924ms)
+✔ judges treble-double answers and navigates once with final statistics (1.3173ms)
+✔ judges bass-double answers and navigates once with final statistics (1.2798ms)
+✔ chapter completion preserves milliseconds across navigation for speed rating (2.2899ms)
+✔ rejects invalid chapter or count without substituting questions (0.8942ms)
+✔ practice has no debug finish entry (0.3156ms)
+✔ saves a wrong chapter answer immediately and removes it when answered correctly (1.6579ms)
+✔ chapter practice ignores a repeated old-question tap and still accepts the next question (1.471ms)
+✔ mistakes practice ignores a repeated old-question tap and still accepts the next question (1.286ms)
+✔ mistake practice uses recent order across chapters, updates storage and reports actual results (1.3118ms)
+✔ empty mistake practice cannot create a substitute question (0.73ms)
+✔ clock uses wall time, releases ticks on hide/unload/completion, and a new round clears results (1.5551ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.5242
+✔ every registered page shares a public route that opens with no previous session (68.0766ms)
+✔ public entrances expose friend, Moments, favorites and native copy metadata (5.492ms)
+✔ all notebook links follow the displayed page after in-package and cross-package navigation (66.0206ms)
+✔ copied and favorite practice links reopen the chapters without local results or mistakes (18.8007ms)
+✔ copy ownership follows visibility and late unloading cannot remove a newer page listener (3.4891ms)
+✔ the current Moments entry scene initializes public content without menu or copy APIs (4.9119ms)
+✔ Moments notebook previews keep same-package reading and explain unavailable navigation (1.8188ms)
+✔ Moments entrance controls explain navigation limits and work after entering the mini program (3.0395ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.9664
+✔ chapter summary retries with original parameters and routes every button (6.0837ms)
+✔ chapter summary shows accuracy and speed independently in every chapter (1.8105ms)
+✔ mistake summary routes continued practice through the refreshed notebook and returns home (2.4808ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29.4322
+✔ opening and closing contact choices does not start a conversation or copy data (7.1609ms)
+✔ contents opens the selected reading page without requiring contact (1.4953ms)
+✔ an unconfigured personal contact cannot write a placeholder to the clipboard (1.4711ms)
+✔ an explicit copy action writes the configured ID and reports success only after completion (1.9181ms)
+✔ clipboard failure offers a retry without reporting a successful copy (1.143ms)
+✔ native customer service and personal contact are independently disabled until configured (4.3023ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35.2212
